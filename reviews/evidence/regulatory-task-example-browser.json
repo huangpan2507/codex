@@ -1,0 +1,189 @@
+{
+  "desktop": {
+    "panels": 8,
+    "overflow": false,
+    "brokenAnchors": [],
+    "links": [
+      "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-J",
+      "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-I",
+      "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-G",
+      "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html",
+      "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html",
+      "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-example.md"
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "panel-A",
+      "svg": 3,
+      "labels": [
+        "Langflow后端·Flow画布外",
+        "已有Flow画布内",
+        "HTTP 提交与查询",
+        "应用内部调用",
+        "读取 Flow 与绑定",
+        "保存任务与业务结果",
+        "内部执行服务契约",
+        "保存执行状态与原始输出",
+        "应用参数并运行",
+        "画布数据依赖",
+        "A 原监管系统",
+        "B 监管HTTP入口",
+        "C 监管任务服务",
+        "P 方案配置",
+        "G 业务任务记录",
+        "D 后台执行服务",
+        "H 原生Job记录",
+        "E Flow参数入口",
+        "F 核验与输出"
+      ]
+    },
+    {
+      "id": "panel-B",
+      "svg": 3,
+      "labels": [
+        "已认证身份和业务参数",
+        "Flow ID、受控输入、session_id",
+        "运行已有Flow",
+        "B 监管HTTP入口",
+        "C 监管任务服务",
+        "D 后台执行服务",
+        "F 核验与输出"
+      ]
+    },
+    {
+      "id": "panel-C",
+      "svg": 3,
+      "labels": [
+        "调用身份由认证提供",
+        "原参数、归属、T-001、J-001、状态",
+        "按P配置映射",
+        "医院与起止日期",
+        "取数与核验",
+        "原始执行产物",
+        "内部读取指定输出",
+        "两类合法产物与业务终态",
+        "六项业务参数",
+        "C 监管任务服务",
+        "G 业务任务记录",
+        "受控执行输入",
+        "E Flow参数入口",
+        "F 核验与输出",
+        "H 原生Job记录",
+        "C 产物适配职责"
+      ]
+    },
+    {
+      "id": "panel-D",
+      "svg": 3,
+      "labels": [
+        "A 原监管系统",
+        "B 监管HTTP入口",
+        "C 监管任务服务",
+        "G 业务任务记录",
+        "D 后台执行服务",
+        "POST /api/v1/regulatory-tasks",
+        "1",
+        "已认证身份和六项参数",
+        "2",
+        "按身份与 external_task_id 查历史",
+        "3",
+        "本例尚无记录",
+        "4",
+        "解析P、校验权限、绑定输入",
+        "5",
+        "受理协作：执行前持久保存 T-001 与",
+        "J-001 关联",
+        "协作准备J-001；尚不允许执行",
+        "6",
+        "持久保存任务、参数、Flow和Job关联",
+        "7",
+        "上述保存须同一事务或等强度关联；具体",
+        "接缝待实现",
+        "允许派发已关联的J-001",
+        "8",
+        "T-001，已受理",
+        "9",
+        "HTTP 202 与 task_id",
+        "10"
+      ]
+    },
+    {
+      "id": "panel-E",
+      "svg": 3,
+      "labels": [
+        "D 后台执行服务",
+        "E及F 已有Flow",
+        "H 原生Job记录",
+        "C 监管任务服务",
+        "G 业务任务记录",
+        "绑定输入，独立会话，运行核验",
+        "1",
+        "指定输出或执行错误",
+        "2",
+        "写入原生状态和输出",
+        "3",
+        "内部完成观察与归档协作；具体触发接缝",
+        "待实现",
+        "经公开内部契约读取状态与输出",
+        "4",
+        "J-001 的原始产物或错误",
+        "5",
+        "按P约定适配并校验两类产物",
+        "6",
+        "原子保存产物与 completed 或 failed",
+        "7",
+        "业务归档前保护原生唯一副本；归档后才",
+        "允许清理"
+      ]
+    },
+    {
+      "id": "panel-F",
+      "svg": 3,
+      "labels": [
+        "A 原监管系统",
+        "B 监管HTTP入口",
+        "C 监管任务服务",
+        "G 业务任务记录",
+        "GET /api/v1/regulatory-tasks/T-001",
+        "1",
+        "当前调用身份与T-001",
+        "2",
+        "读取任务并检查调用归属",
+        "3",
+        "已持久化状态、产物或错误",
+        "4",
+        "业务任务查询结果",
+        "5",
+        "HTTP 200；例如 completed 与两类产物",
+        "6"
+      ]
+    },
+    {
+      "id": "panel-G",
+      "svg": 3,
+      "labels": [
+        "截图模式中的业务平台",
+        "截图模式中的Langflow",
+        "HTTP 业务请求",
+        "再发HTTP执行或查询请求",
+        "应用内部调用",
+        "原监管系统",
+        "独立业务后台",
+        "Langflow的v2接口",
+        "Langflow后台执行"
+      ]
+    },
+    {
+      "id": "panel-H",
+      "svg": 1,
+      "labels": []
+    }
+  ],
+  "mobile": {
+    "overflow": false,
+    "panels": 8
+  },
+  "errors": [],
+  "passed": true
+}

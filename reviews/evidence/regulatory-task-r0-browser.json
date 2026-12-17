@@ -1,0 +1,118 @@
+{
+  "desktop": {
+    "title": "监管任务接入 · 中文规格评审",
+    "lang": "zh-CN",
+    "panels": [
+      "panel-A",
+      "panel-B",
+      "panel-C",
+      "panel-D",
+      "panel-E",
+      "panel-F",
+      "panel-G",
+      "panel-H"
+    ],
+    "svg": 16,
+    "overflow": false,
+    "brokenAnchors": [],
+    "links": [
+      "https://github.com/QingYunA/answer-me-with-html",
+      "https://github.com/QingYunA/answer-me-with-html",
+      "../specs/regulatory-task-integration.md",
+      "../discovery/regulatory-task-integration.md",
+      "regulatory-task-integration.md",
+      "regulatory-task-integration.review.json",
+      "../specs/regulatory-task-integration.md",
+      "../specs/regulatory-task-integration.md",
+      "../specs/regulatory-task-integration.md",
+      "../specs/regulatory-task-integration.md",
+      "../specs/regulatory-task-integration.md",
+      "../specs/regulatory-task-integration.md",
+      "../specs/regulatory-task-integration.md"
+    ],
+    "bodyText": true,
+    "textareas": [
+      {
+        "id": "",
+        "cls": "",
+        "readonly": false
+      },
+      {
+        "id": "",
+        "cls": "",
+        "readonly": false
+      },
+      {
+        "id": "",
+        "cls": "",
+        "readonly": false
+      },
+      {
+        "id": "",
+        "cls": "",
+        "readonly": false
+      },
+      {
+        "id": "",
+        "cls": "",
+        "readonly": false
+      },
+      {
+        "id": "",
+        "cls": "",
+        "readonly": false
+      },
+      {
+        "id": "",
+        "cls": "",
+        "readonly": false
+      },
+      {
+        "id": "",
+        "cls": "",
+        "readonly": false
+      },
+      {
+        "id": "am-source",
+        "cls": "",
+        "readonly": true
+      },
+      {
+        "id": "",
+        "cls": "",
+        "readonly": true
+      }
+    ],
+    "scripts": []
+  },
+  "feedback": {
+    "available": true,
+    "replyButton": true,
+    "exported": [
+      "# Re: 监管任务接入 · 中文规格评审\n\n## 评论\n- **D · 同一个编号再提交，会发生什么？**\n  > REG-LF-001 / r0 / D-01：自动化页面检查，不是用户意见或确认。\n\n_以 \">\" 开头的行是读者输入的文字。_\n"
+    ]
+  },
+  "refresh": {
+    "remainingDrafts": 0,
+    "issueIds": [
+      "F-01",
+      "F-02",
+      "F-03",
+      "F-04",
+      "F-05",
+      "F-06",
+      "B-01",
+      "B-02",
+      "B-03"
+    ],
+    "pendingReviewLabelPreserved": true
+  },
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false,
+    "panels": 8
+  },
+  "runtimeErrors": [],
+  "externalRequests": []
+}

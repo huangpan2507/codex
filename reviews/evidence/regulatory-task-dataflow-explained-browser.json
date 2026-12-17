@@ -1,0 +1,11 @@
+{
+  "desktop": {
+    "panels": 8,
+    "overflow": false
+  },
+  "mobile": {
+    "overflow": false
+  },
+  "errors": [],
+  "passed": true
+}

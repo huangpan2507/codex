@@ -1,0 +1,490 @@
+{
+  "markdownLinks": [
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md",
+      "exists": true,
+      "absolute": true,
+      "line": null,
+      "heading": null,
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/discovery/regulatory-task-integration.md",
+      "exists": true,
+      "absolute": true,
+      "line": null,
+      "heading": null,
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.md",
+      "exists": true,
+      "absolute": true,
+      "line": null,
+      "heading": null,
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.review.json",
+      "exists": true,
+      "absolute": true,
+      "line": null,
+      "heading": null,
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:25",
+      "exists": true,
+      "absolute": true,
+      "line": 25,
+      "heading": "## 2. 已确认要求与稳定编号",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:55",
+      "exists": true,
+      "absolute": true,
+      "line": 55,
+      "heading": "### 4.1 身份",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:153",
+      "exists": true,
+      "absolute": true,
+      "line": 153,
+      "heading": "## 6. 模块职责与最小方案（D-03、D-04，待评审）",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:53",
+      "exists": true,
+      "absolute": true,
+      "line": 53,
+      "heading": "## 4. 外部接口契约（D-01、D-02，待评审）",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:128",
+      "exists": true,
+      "absolute": true,
+      "line": 128,
+      "heading": "## 5. 状态、持久化和执行边界（D-04、D-05，待评审）",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:61",
+      "exists": true,
+      "absolute": true,
+      "line": 61,
+      "heading": "### 4.2 提交",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:128",
+      "exists": true,
+      "absolute": true,
+      "line": 128,
+      "heading": "## 5. 状态、持久化和执行边界（D-04、D-05，待评审）",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:93",
+      "exists": true,
+      "absolute": true,
+      "line": 93,
+      "heading": "### 4.3 查询",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:128",
+      "exists": true,
+      "absolute": true,
+      "line": 128,
+      "heading": "## 5. 状态、持久化和执行边界（D-04、D-05，待评审）",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:128",
+      "exists": true,
+      "absolute": true,
+      "line": 128,
+      "heading": "## 5. 状态、持久化和执行边界（D-04、D-05，待评审）",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:153",
+      "exists": true,
+      "absolute": true,
+      "line": 153,
+      "heading": "## 6. 模块职责与最小方案（D-03、D-04，待评审）",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:161",
+      "exists": true,
+      "absolute": true,
+      "line": 161,
+      "heading": "## 7. 聚焦设计审查（本轮静态审查）",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:197",
+      "exists": true,
+      "absolute": true,
+      "line": 197,
+      "heading": "## 9. 阻塞、实施组织与交接",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:174",
+      "exists": true,
+      "absolute": true,
+      "line": 174,
+      "heading": "## 8. 计划验证与通过标准",
+      "passed": true
+    },
+    {
+      "target": "/home/huangpan/github_repo/langflow_test/langflow/docs/specs/regulatory-task-integration.md:218",
+      "exists": true,
+      "absolute": true,
+      "line": 218,
+      "heading": "## 10. 代码证据与修订记录",
+      "passed": true
+    }
+  ],
+  "browserClicks": [
+    {
+      "label": "A · 这次要评审什么？",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-A",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-A",
+      "title": "监管任务接入 · 中文规格评审",
+      "hash": "#panel-A",
+      "anchorExists": true,
+      "anchorText": "这次要评审什么？",
+      "anchorTop": 0.40625,
+      "bodyLength": 4751,
+      "passed": true
+    },
+    {
+      "label": "B · 多个 Flow，如何区分方案与任务？",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-B",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-B",
+      "title": "监管任务接入 · 中文规格评审",
+      "hash": "#panel-B",
+      "anchorExists": true,
+      "anchorText": "多个 Flow，如何区分方案与任务？",
+      "anchorTop": -0.234375,
+      "bodyLength": 4751,
+      "passed": true
+    },
+    {
+      "label": "C · 提交之后，如何取回结果？",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-C",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-C",
+      "title": "监管任务接入 · 中文规格评审",
+      "hash": "#panel-C",
+      "anchorExists": true,
+      "anchorText": "提交之后，如何取回结果？",
+      "anchorTop": -0.40625,
+      "bodyLength": 4751,
+      "passed": true
+    },
+    {
+      "label": "D · 同一个编号再提交，会发生什么？",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-D",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-D",
+      "title": "监管任务接入 · 中文规格评审",
+      "hash": "#panel-D",
+      "anchorExists": true,
+      "anchorText": "同一个编号再提交，会发生什么？",
+      "anchorTop": 0.015625,
+      "bodyLength": 4751,
+      "passed": true
+    },
+    {
+      "label": "E · 什么才算执行完成？",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-E",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-E",
+      "title": "监管任务接入 · 中文规格评审",
+      "hash": "#panel-E",
+      "anchorExists": true,
+      "anchorText": "什么才算执行完成？",
+      "anchorTop": 0.1875,
+      "bodyLength": 4751,
+      "passed": true
+    },
+    {
+      "label": "F · 重启或清理后，哪些东西必须还在？",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-F",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-F",
+      "title": "监管任务接入 · 中文规格评审",
+      "hash": "#panel-F",
+      "anchorExists": true,
+      "anchorText": "重启或清理后，哪些东西必须还在？",
+      "anchorTop": -0.265625,
+      "bodyLength": 4751,
+      "passed": true
+    },
+    {
+      "label": "G · 哪些问题还没有关闭？",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-G",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-G",
+      "title": "监管任务接入 · 中文规格评审",
+      "hash": "#panel-G",
+      "anchorExists": true,
+      "anchorText": "哪些问题还没有关闭？",
+      "anchorTop": 0,
+      "bodyLength": 4751,
+      "passed": true
+    },
+    {
+      "label": "H · 怎样判断通过，怎样反馈？",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-H",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.html#panel-H",
+      "title": "监管任务接入 · 中文规格评审",
+      "hash": "#panel-H",
+      "anchorExists": true,
+      "anchorText": "怎样判断通过，怎样反馈？",
+      "anchorTop": 214.9375,
+      "bodyLength": 4751,
+      "passed": true
+    },
+    {
+      "label": "当前规格原文",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "",
+      "anchorExists": true,
+      "anchorText": null,
+      "anchorTop": null,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "业务确认记录",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/discovery/regulatory-task-integration.md",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/discovery/regulatory-task-integration.md",
+      "title": "",
+      "hash": "",
+      "anchorExists": true,
+      "anchorText": null,
+      "anchorTop": null,
+      "bodyLength": 7186,
+      "passed": true
+    },
+    {
+      "label": "可编辑页面来源",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.md",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.md",
+      "title": "",
+      "hash": "",
+      "anchorExists": true,
+      "anchorText": null,
+      "anchorTop": null,
+      "bodyLength": 7654,
+      "passed": true
+    },
+    {
+      "label": "来源与检查记录",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.review.json",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.review.json",
+      "title": "",
+      "hash": "",
+      "anchorExists": true,
+      "anchorText": null,
+      "anchorTop": null,
+      "bodyLength": 3663,
+      "passed": true
+    },
+    {
+      "label": "规格第 2 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-B",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-B",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-B",
+      "anchorExists": true,
+      "anchorText": "2 已确认要求与稳定编号",
+      "anchorTop": -0.0625,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 4.1 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-E",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-E",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-E",
+      "anchorExists": true,
+      "anchorText": "4.1 身份",
+      "anchorTop": -0.28125,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 6 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-J",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-J",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-J",
+      "anchorExists": true,
+      "anchorText": "6 模块职责与最小方案（D-03、D-04，待评审）",
+      "anchorTop": -0.046875,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 4 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-D",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-D",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-D",
+      "anchorExists": true,
+      "anchorText": "4 外部接口契约（D-01、D-02，待评审）",
+      "anchorTop": 0.46875,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 5 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-I",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-I",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-I",
+      "anchorExists": true,
+      "anchorText": "5 状态、持久化和执行边界（D-04、D-05，待评审）",
+      "anchorTop": -0.4375,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 4.2 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-F",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-F",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-F",
+      "anchorExists": true,
+      "anchorText": "4.2 提交",
+      "anchorTop": -0.125,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 5 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-I",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-I",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-I",
+      "anchorExists": true,
+      "anchorText": "5 状态、持久化和执行边界（D-04、D-05，待评审）",
+      "anchorTop": -0.4375,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 4.3 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-G",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-G",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-G",
+      "anchorExists": true,
+      "anchorText": "4.3 查询",
+      "anchorTop": 0.171875,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 5 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-I",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-I",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-I",
+      "anchorExists": true,
+      "anchorText": "5 状态、持久化和执行边界（D-04、D-05，待评审）",
+      "anchorTop": -0.4375,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 5 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-I",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-I",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-I",
+      "anchorExists": true,
+      "anchorText": "5 状态、持久化和执行边界（D-04、D-05，待评审）",
+      "anchorTop": -0.4375,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 6 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-J",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-J",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-J",
+      "anchorExists": true,
+      "anchorText": "6 模块职责与最小方案（D-03、D-04，待评审）",
+      "anchorTop": -0.046875,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 7 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-K",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-K",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-K",
+      "anchorExists": true,
+      "anchorText": "7 聚焦设计审查（本轮静态审查）",
+      "anchorTop": 0.328125,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 9 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-M",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-M",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-M",
+      "anchorExists": true,
+      "anchorText": "9 阻塞、实施组织与交接",
+      "anchorTop": 0.328125,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 8 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-L",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-L",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-L",
+      "anchorExists": true,
+      "anchorText": "8 计划验证与通过标准",
+      "anchorTop": -0.03125,
+      "bodyLength": 11066,
+      "passed": true
+    },
+    {
+      "label": "规格第 10 节",
+      "href": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-N",
+      "url": "file:///home/huangpan/github_repo/langflow_test/langflow/docs/reviews/regulatory-task-integration.spec.html#panel-N",
+      "title": "REG-LF-001 · 规格原文阅读视图",
+      "hash": "#panel-N",
+      "anchorExists": true,
+      "anchorText": "10 代码证据与修订记录",
+      "anchorTop": 407.765625,
+      "bodyLength": 11066,
+      "passed": true
+    }
+  ],
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  "runtimeErrors": [],
+  "clientLimitation": "Codex 内 Markdown 点击未自动化；已使用客户端支持的绝对路径及 :行号格式，并逐项验证文件和目标标题。",
+  "passed": true
+}

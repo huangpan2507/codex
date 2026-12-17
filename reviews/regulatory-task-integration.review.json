@@ -1,0 +1,172 @@
+{
+  "requirement": "REG-LF-001",
+  "specRevision": "r0",
+  "pageRevision": "review-r0-2",
+  "date": "2026-11-19",
+  "timezone": "Asia/Shanghai",
+  "status": "待评审，未批准实施",
+  "authority": "展示来源规格；本页面和清单不是独立规格或批准记录",
+  "spec": {
+    "path": "../specs/regulatory-task-integration.md",
+    "sha256": "517274760ba07b9ce30398f673af48ad62941217d2dfb3ed03b1bc3f298ff200",
+    "unchangedBeforeDelivery": true
+  },
+  "businessSource": {
+    "path": "../discovery/regulatory-task-integration.md",
+    "sha256": "9368903020b1f86fea8c8582ef9d91f2dad64c9b91ce283003be3cac984a2522"
+  },
+  "editableSource": {
+    "path": "regulatory-task-integration.md",
+    "sha256": "86866d00d29d470c9faa511502abfba63ba94f6dfe04e455fc0150a6daf154a8"
+  },
+  "html": {
+    "path": "regulatory-task-integration.html",
+    "sha256": "abb154ff784607fe884784e0e84051b271c4ec46e23c7d1632d7675a3b64b913"
+  },
+  "generator": {
+    "skill": "/home/huangpan/.codex/skills/answer-me-with-html/SKILL.md",
+    "version": "0.6.1",
+    "command": "node /home/huangpan/github_repo/langflow_test/langflow/docs/reviews/render-regulatory-task-review.mjs",
+    "installed": false,
+    "uploaded": false,
+    "steWarnings": 0,
+    "specReadingViewStyle": "off：忠实保留规格原文，不为文案检查修改规格"
+  },
+  "coverage": {
+    "A": [
+      "R-01–R-09",
+      "D-01–D-05",
+      "H1"
+    ],
+    "B": [
+      "R-01–R-04",
+      "R-09",
+      "D-02",
+      "D-03"
+    ],
+    "C": [
+      "R-06",
+      "R-07",
+      "D-01",
+      "D-04",
+      "D-05"
+    ],
+    "D": [
+      "R-04",
+      "R-05",
+      "D-01",
+      "D-04"
+    ],
+    "E": [
+      "R-07",
+      "D-05"
+    ],
+    "F": [
+      "R-05",
+      "R-08",
+      "D-04",
+      "D-05"
+    ],
+    "G": [
+      "F-01–F-06",
+      "B-01–B-03"
+    ],
+    "H": [
+      "V-01–V-12"
+    ]
+  },
+  "issues": [
+    {
+      "id": "F-01",
+      "status": "处理建议已入草案，未批准实现或验证"
+    },
+    {
+      "id": "F-02",
+      "status": "处理建议已入草案，未批准实现或验证"
+    },
+    {
+      "id": "F-03",
+      "status": "处理建议已入草案，未批准实现或验证"
+    },
+    {
+      "id": "F-04",
+      "status": "处理建议已入草案，未批准实现或验证"
+    },
+    {
+      "id": "F-05",
+      "status": "处理建议已入草案，未批准实现或验证"
+    },
+    {
+      "id": "F-06",
+      "status": "风险待核实；会话隔离设计待评审"
+    },
+    {
+      "id": "B-01",
+      "status": "待核实；真实 Flow 绑定与输出契约范围"
+    },
+    {
+      "id": "B-02",
+      "status": "待核实；实际执行与恢复路径范围"
+    },
+    {
+      "id": "B-03",
+      "status": "D-01～D-05 待评审"
+    }
+  ],
+  "newSubstantiveFindings": [],
+  "validation": {
+    "browser": "离线 Chromium",
+    "desktop": "1440x1000",
+    "mobile": "390x844",
+    "panels": 8,
+    "runtimeErrors": [],
+    "externalRequests": [],
+    "brokenAnchors": [],
+    "documentOverflow": false,
+    "feedbackExportVerified": true,
+    "issueIdsPersisted": [
+      "F-01",
+      "F-02",
+      "F-03",
+      "F-04",
+      "F-05",
+      "F-06",
+      "B-01",
+      "B-02",
+      "B-03"
+    ],
+    "syntheticFeedbackOnly": true,
+    "businessTestsRun": false,
+    "report": "evidence/regulatory-task-r0-browser.json",
+    "screenshots": [
+      "evidence/regulatory-task-r0-desktop.png",
+      "evidence/regulatory-task-r0-sequence.png",
+      "evidence/regulatory-task-r0-mobile.png",
+      "evidence/regulatory-task-r0-state-mobile.png"
+    ],
+    "limitations": [
+      "窄屏宽图需横向滚动或放大",
+      "页面未展开完整字段/错误码、事务实现和全部测试步骤",
+      "未运行监管系统或真实 Flow；模拟与批注检查不是业务验证",
+      "Codex Markdown 客户端点击未自动化；绝对文件及行号目标已核对，HTML 链接另经浏览器实际点击验证"
+    ]
+  },
+  "feedbackPolicy": "未发送批注、打开页面、默认显示不算确认；明确反馈按 r0 + 面板 + 条目限定范围，不扩大为全规格批准",
+  "refreshPolicy": "复核规格 SHA-256；变化则更新来源并重新生成、验证；保留未决 F/B 编号和状态，不自动标为已解决",
+  "specReadingView": {
+    "path": "regulatory-task-integration.spec.html",
+    "sha256": "afe19ff4fd8a039bfaa0afd10644668529808136695f9947f86f1119a3be6a73",
+    "authority": "自动生成的只读规格视图；不独立维护要求或批准状态"
+  },
+  "linkFix": {
+    "date": "2026-11-19",
+    "before": "Markdown 使用相对路径；7 个合并章节引用均无章节定位。浏览器可打开原 Markdown，但不能定位章节。",
+    "changes": "正文 19 个绝对文件链接，含 15 个独立章节行号链接；浏览器章节链接指向生成规格视图的锚点。",
+    "sourceSpecUnchanged": true,
+    "evidence": "evidence/regulatory-task-r0-links.json",
+    "screenshot": "evidence/regulatory-task-r0-links.png",
+    "markdownTargetsVerified": 19,
+    "browserNavigationClicksPassed": 27,
+    "codexClientClickTested": false
+  }
+}
