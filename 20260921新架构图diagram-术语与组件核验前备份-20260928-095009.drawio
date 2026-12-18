@@ -1,0 +1,995 @@
+<mxfile host="Electron" pages="6">
+  <diagram id="overall-plan" name="智能体整体规划">
+    <mxGraphModel dx="2620" dy="1386" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1780" pageHeight="4371" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="input-suitability" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;③ 小模型能力｜本期核心与后期增强&lt;/div&gt;&lt;div&gt;本期验证CT／DR耗材种类、约定范围内的数量及证据；检查级计数的跨图关联去重必须验证。&lt;/div&gt;&lt;div&gt;后期可选：实际部位、覆盖及可计数性自动评估；本期未支持记未评估，依据不足记未比较。&lt;/div&gt;&lt;div&gt;本期比较前提由人工核实样本与固定规则确认并留痕。后台保存请求关联、状态和结果；服务负责下载、预处理、识别与计数。不建设自动恢复。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="179" width="1700" x="40" y="2282" as="geometry" />
+        </mxCell>
+        <mxCell id="model-api-identities" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;小模型请求①｜本期提交、关联及查询&lt;/div&gt;&lt;div&gt;保存task_id、run_id、request_id、实际输入与配置；服务返回任务号时映射model_job_id。&lt;/div&gt;&lt;div&gt;同步接收结果，异步按服务任务号查询；状态未知人工核实，不自动重新提交。&lt;/div&gt;&lt;div&gt;结果、必要版本依据和证据经公共模块保存。节点检查点与完整尝试账本后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="1700" x="40" y="3418" as="geometry" />
+        </mxCell>
+        <mxCell id="model-api-idempotency" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF6DF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;小模型请求②｜本期留存与后期恢复&lt;/div&gt;&lt;div&gt;本期保存请求、输入、服务任务号、状态、结果及错误；同一请求查询读取已保存结果。&lt;/div&gt;&lt;div&gt;确认旧执行结束后人工整项重跑，新建run_id及request_id，保留历史，不自动引用旧运行结果。&lt;/div&gt;&lt;div&gt;后期建设幂等重提、自动重试、阶段复用及恢复调度；本地去重不能替服务方保证推理绝不重复。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="179" width="1700" x="40" y="3653" as="geometry" />
+        </mxCell>
+        <mxCell id="model-api-status-errors" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;小模型请求③｜本期输入与返回要求&lt;/div&gt;&lt;div&gt;明确单图／序列／检查范围和计数单位；跨图关联去重未经验证不能直接累加。&lt;/div&gt;&lt;div&gt;保存实际处理、排除与失败清单、原始状态及原因；失败／无输入不补0，有效0保留。&lt;/div&gt;&lt;div&gt;保存种类、数量、证据及可取得的版本；是否比较由07判断。&lt;/div&gt;&lt;div&gt;本期固定低并发及查询频率；动态限流和自动恢复后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="204" width="1700" x="40" y="3862" as="geometry" />
+        </mxCell>
+        <mxCell id="model-api-acceptance" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;验收｜本期核心链路与后期增强分开&lt;/div&gt;&lt;div&gt;本期：受控任务从监管提交到结果展示，范围及编号一致，结果可反查结算和实际影像。&lt;/div&gt;&lt;div&gt;验证基本重复提交、结果保存失败、中断与超时留痕；人工核实后可新run_id从01重跑。&lt;/div&gt;&lt;div&gt;独立病例验证种类、约定计数范围和证据；不以接口成功代替算法效果。&lt;/div&gt;&lt;div&gt;记录本期耗时和资源；后期再验收检查点、自动恢复、跨运行复用、增量及峰值承载。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="235" width="1700" x="40" y="4096" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-title" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DAE9F5;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:22px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;智能体整体规划&lt;/div&gt;&lt;div&gt;本期：受控样本打通监管提交、任务落库、Worker领取、HTTP启动Langflow、01—08核验、结果保存与查询。&lt;/div&gt;&lt;div&gt;后期：逐节点检查点、自动续跑、跨运行复用、自动恢复、持续增量及生产扩容；本期不实施。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="128" width="1700" x="40" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-goal" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;① 业务目标与建设边界&lt;/div&gt;&lt;div&gt;目标与范围：核对医保支付的人工髋关节、人工膝关节耗材明细，与关联DR／CT影像中识别的种类和数量；不核查拍片检查费用。&lt;/div&gt;&lt;div&gt;比较与处置：关联、时序及计数条件满足时比较种类和数量，并以对应结算单价计算折算费用。保存一致、差异或未比较原因；符合预警条件的差异形成复核线索，不直接认定骗保。&lt;/div&gt;&lt;div&gt;判断边界：影像未检出不能单独证明未植入；识别数量更多可能包含既往植入物。按证据与计数口径判断，不将所有数量差异都视为异常。&lt;/div&gt;&lt;div&gt;实施前提：SETL_TIME为结算时间（暂缺），UPDATE_TIME为新增条目时间。落实来源明细唯一标识、缺省字段、目录映射及数量／单价口径；缺项影响的步骤留存原因，不用默认值替代。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="179" width="1700" x="40" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-components" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;② 智能体架构｜本期API、Worker与Langflow职责&lt;/div&gt;&lt;div&gt;监管系统发起任务并查询结果；API保存待执行运行，单Worker经HTTP启动Langflow执行01—08。&lt;/div&gt;&lt;div&gt;箭头表示调用方向，结果沿调用返回；大模型虚线分支为后期可选。模块可同机部署。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="1700" x="40" y="392" as="geometry" />
+        </mxCell>
+        <mxCell id="model-stack-resources" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF6DF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;算法候选与试验资源参考&lt;/div&gt;&lt;div&gt;DR候选：先验证YOLO目标检测；需要精细轮廓或目标区分时再评估实例分割。无适用专用权重时用标注数据训练；自训或已有权重均须在独立患者病例上验证。&lt;/div&gt;&lt;div&gt;CT候选：二维路线采用切片检测或实例分割，配套跨切片关联与计数；三维路线可采用nnU-Net分割，再区分目标并计数。按检查级效果选型，不预设必须使用三维模型。&lt;/div&gt;&lt;div&gt;工具与口径：pydicom读取DICOM，压缩像素按编码配套解码组件；MONAI为可选医学影像工具。按结算单位验证组件归组和跨影像去重，分割块数不直接等于耗材数量。&lt;/div&gt;&lt;div&gt;试验资源：可先用单张24GB显存GPU开展受控试验；显存容量不代表计算速度。按模型、分辨率、批量和并发实测显存、内存及临时空间；训练与在线推理错峰或分开运行。&lt;/div&gt;&lt;div&gt;官方参考：docs.ultralytics.com/models/yolov8；github.com/MIC-DKFZ/nnUNet；github.com/Project-MONAI/MONAI。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="204" width="1700" x="40" y="2492" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-deploy" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;④ 本期运行支撑｜任务落库，单Worker启动整项流程&lt;/div&gt;&lt;div&gt;API保存任务、run_id及固定范围后返回；同号同内容复用任务记录，同号不同内容冲突。&lt;/div&gt;&lt;div&gt;Worker短事务领取未启动运行，事务外HTTP调用Langflow；Langflow推进01—08，08经公共模块保存结果。&lt;/div&gt;&lt;div&gt;失败或状态未知人工核实；确认旧执行结束后新run_id从01重跑，生成新识别请求并保留历史。&lt;/div&gt;&lt;div&gt;本期记录基本状态、错误、结果和证据；原片留影像云，模型服务在执行结束及留痕后清理临时文件。&lt;/div&gt;&lt;div&gt;后期：检查点、自动续跑、跨运行复用、自动恢复、持续增量、高并发及高可用。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="1700" x="40" y="2728" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-interface-header" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DAE9F5;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;⑤ 本期接口与验收&lt;/div&gt;&lt;div&gt;监管系统→核验API；Worker→Langflow运行API；流程→状态／结果保存接口；06→小模型API。&lt;/div&gt;&lt;div&gt;核验运行与模型请求分别编号。接口成功不等于业务结果已保存；路径及字段按实际版本验证。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="1700" x="40" y="3008" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-backend" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#F5F8FC;strokeColor=#839DB7;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体后台｜公共模块与核验流程&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="880" width="850" x="440" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e-sql" edge="1" parent="1" source="arch-access" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.35;entryX=1;entryY=0.30434782608695654;jumpStyle=arc;jumpSize=8;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-settlement" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;按范围读取&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e-imageapi" edge="1" parent="1" source="arch-access" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.85;entryX=1;entryY=0.35;jumpStyle=arc;jumpSize=8;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-cloud" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;API&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="415" y="1310" />
+              <mxPoint x="415" y="1520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch-e-dispatch" edge="1" parent="1" source="arch-orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.35;entryX=1;entryY=0.35;jumpStyle=arc;jumpSize=8;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-access" value="">
+          <mxGeometry relative="1" x="0.1328" y="-19" as="geometry">
+            <mxPoint x="-19" y="18" as="offset" />
+            <Array as="points">
+              <mxPoint x="883.06" y="1213.12" />
+              <mxPoint x="861.53" y="1213.12" />
+              <mxPoint x="861.53" y="1210.06" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch-e-rule" edge="1" parent="1" source="arch-orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.85;entryX=1;entryY=0.325;jumpStyle=arc;jumpSize=8;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-rules" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;规则&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="1310" />
+              <mxPoint x="860" y="1515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch-e-infer" edge="1" parent="1" source="arch-orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;jumpStyle=arc;jumpSize=8;entryDx=0;entryDy=0;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-adapter" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;提交／查询识别&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e-llm" edge="1" parent="1" source="arch-orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.4;entryX=0;entryY=0.4444444444444444;jumpStyle=arc;jumpSize=8;dashed=1;dashPattern=5 4;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-llm" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;按需调用&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.1622" y="24" as="geometry">
+            <mxPoint x="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch-e-model" edge="1" parent="1" source="arch-adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.375;jumpStyle=arc;jumpSize=8;entryX=0.004;entryY=0.392;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-small-model" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;提交影像引用&lt;/div&gt;&lt;div&gt;与识别配置&lt;/div&gt;&lt;div&gt;／查询状态&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="0.0122" y="34" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1268" y="1540.65" />
+            </Array>
+            <mxPoint x="1344.12" y="1533.82" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch-e-download" edge="1" parent="1" source="arch-small-model" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;entryX=0.5;entryY=1;jumpStyle=arc;jumpSize=8;exitDx=0;exitDy=0;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-cloud" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;DICOM原始影像下载&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="0.0006" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1454" y="1738.29" />
+              <mxPoint x="204.94" y="1738.29" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch-e-db" edge="1" parent="1" source="arch-backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;exitX=0.894117647;exitY=1;entryX=0.82;entryY=0;jumpStyle=arc;jumpSize=8;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-db" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;读写任务、结果与审计&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="95" as="offset" />
+            <Array as="points">
+              <mxPoint x="1200" y="1775" />
+              <mxPoint x="1117.8" y="1775" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch-e-review" edge="1" parent="1" source="arch-review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;exitX=0.924;exitY=1;entryX=0.924;entryY=0;jumpStyle=arc;jumpSize=8;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-task-manager" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;提交任务／查询状态／获取结果&lt;/div&gt;&lt;div&gt;返回：受理状态、进度、结果与证据&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-165" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch-settlement" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#E8F4F0;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;结算数据源&lt;/div&gt;&lt;div&gt;dwd_dp_settlement_info&lt;/div&gt;&lt;div&gt;按核验范围读取患者、医院、耗材、&lt;/div&gt;&lt;div&gt;数量、单价／费用与来源明细标识。&lt;/div&gt;&lt;div&gt;SETL_TIME：结算时间（暂缺）。&lt;/div&gt;&lt;div&gt;UPDATE_TIME：新增条目时间。&lt;/div&gt;&lt;div&gt;缺省字段须补齐；源数据只读。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="230" width="330" x="40" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-cloud" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#E8F4F0;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;现有影像云&lt;/div&gt;&lt;div&gt;通过检查API → 序列API→ 影像地址API&lt;/div&gt;&lt;div&gt;提供原始DICOM下载&lt;/div&gt;&lt;div&gt;长期保留原片及历史访问&lt;/div&gt;&lt;div&gt;按云端标识和UID反查&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="200" width="330" x="40" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-access" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#EDF5FC;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;数据接入与影像接口【本期】&lt;/div&gt;&lt;div&gt;01按固定任务范围读取并保存快照；&lt;/div&gt;&lt;div&gt;Demo只读SQL或复用已有接口。&lt;/div&gt;&lt;div&gt;03、05调用检查→序列→影像地址API。&lt;/div&gt;&lt;div&gt;持续增量与游标恢复后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="200" width="370" x="470" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-orchestrator" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#DAE9F5;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;智能体业务流程执行｜01—08&lt;/div&gt;&lt;div&gt;按配置的节点依赖与条件分支推进。&lt;/div&gt;&lt;div&gt;传递task_id、run_id、范围及证据引用。&lt;/div&gt;&lt;div&gt;保存基本阶段状态，08保存结果及版本。&lt;/div&gt;&lt;div&gt;本期无节点检查点、自动续跑或跨运行复用。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="208" width="398" x="878" y="1132" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-rules" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#EDF5FC;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;规则处理&lt;/div&gt;&lt;div&gt;02、04：字段与目标部位筛选&lt;/div&gt;&lt;div&gt;07：关联、时序、计数口径校验&lt;/div&gt;&lt;div&gt;比较耗材种类、数量和费用&lt;/div&gt;&lt;div&gt;输出比较结果及未比较原因&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="200" width="370" x="470" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-adapter" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#EEE7F5;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;06 小模型识别请求管理与适配&lt;/div&gt;&lt;div&gt;管理request_id及服务任务号映射。&lt;/div&gt;&lt;div&gt;提交影像地址或清单引用、目标范围及识别配置。&lt;/div&gt;&lt;div&gt;查询或接收识别状态、结果和证据。&lt;/div&gt;&lt;div&gt;关联实际处理、排除及失败清单，经公共模块保存。&lt;/div&gt;&lt;div&gt;耗材种类、数量及费用比对由07完成。&lt;/div&gt;&lt;div&gt;按自研或外购契约接入模型。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="242" width="388" x="880" y="1443" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-llm" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#FFF6DF;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;大模型文本辅助&lt;/div&gt;&lt;div&gt;本期规则不能确认时保留待验证。&lt;/div&gt;&lt;div&gt;后期返回原文依据并由程序校验。&lt;/div&gt;&lt;div&gt;主键始终由程序保管。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="340" x="1360" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-small-model" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#EEE7F5;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;小模型识别服务（CT／DR）&lt;/div&gt;&lt;div&gt;按地址从影像云下载DICOM；完成筛选、解码、预处理。&lt;/div&gt;&lt;div&gt;识别种类及约定范围数量；验证跨图关联去重。&lt;/div&gt;&lt;div&gt;返回状态、原始结果、证据及实际处理／排除／失败清单。&lt;/div&gt;&lt;div&gt;管理本次临时文件及服务并发。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="262" width="340" x="1369" y="1438" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-db" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#DFF0F5;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;PostgreSQL｜本期任务、结果与证据&lt;/div&gt;&lt;div&gt;监管任务映射、固定范围、实际明细与结算快照。&lt;/div&gt;&lt;div&gt;task_id→run_id→request_id／服务任务号（如有）。&lt;/div&gt;&lt;div&gt;保存状态、错误、识别及比较结果、证据与版本。&lt;/div&gt;&lt;div&gt;逐节点检查点、尝试账本及自动恢复记录后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="175" width="790" x="470" y="1810" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-review" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#E7F5EC;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;原监管系统｜现有前端与后端&lt;/div&gt;&lt;div&gt;前端：选择核验范围，展示进度、结果与证据，提供人工复核入口。&lt;/div&gt;&lt;div&gt;后端：提交监管任务编号及范围，查询状态、获取结果并关联原业务记录。&lt;/div&gt;&lt;div&gt;人工处置与结案保留在监管系统；需要重新核验时显式发起请求。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="790" x="470" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-boundary" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#F5F7FA;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;本期边界与后期建设&lt;/div&gt;&lt;div&gt;本期：API落库后受理；Worker启动整项运行，智能体推进01—08，公共模块保存状态及结果。&lt;/div&gt;&lt;div&gt;05仅取地址；06调用小模型服务下载、解码及识别；07比对，08保存结果；人工复核在监管系统。&lt;/div&gt;&lt;div&gt;失败或状态未知先核实；确认旧执行结束后新run_id从01重跑，保留历史；不自动重提。&lt;/div&gt;&lt;div&gt;后期：逐节点检查点、自动续跑、跨运行结果复用、自动恢复调度、增量接入与生产扩容。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="222" width="1265" x="40" y="2015" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-task-manager" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontColor=#243B53;align=left;verticalAlign=top;spacing=16;strokeWidth=1.5;fillColor=#DAE9F5;strokeColor=#A6BED3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;核验API与任务级Worker【本期拟建】&lt;/div&gt;&lt;div&gt;API：校验去重，保存task_id／run_id和范围后返回。&lt;/div&gt;&lt;div&gt;单Worker：短事务领取未启动运行，事务外HTTP启动智能体。&lt;/div&gt;&lt;div&gt;公共模块：保存基本状态、错误、结果和证据；提供查询。&lt;/div&gt;&lt;div&gt;状态未知先人工核实；确认旧执行结束后新run_id从01重跑。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="175" width="790" x="470" y="885" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e-start" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#526D82;strokeWidth=1.6;fontColor=#334E68;labelBackgroundColor=#FFFFFF;entryX=0.5;entryY=0;jumpStyle=arc;jumpSize=8;fontSize=17;fontFamily=Microsoft YaHei;" target="arch-orchestrator" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;Worker内部HTTP&lt;/div&gt;&lt;div&gt;启动整条流程&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1077" y="1061.59" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="regulator-api" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;监管系统对接接口｜提交任务、查询状态、获取结果&lt;/div&gt;&lt;div&gt;提交任务：携带来源系统、监管任务编号、结算明细标识或有界批次范围及必要配置。固定范围边界、持久化受理后返回task_id与状态；01保存实际纳入的明细清单。&lt;/div&gt;&lt;div&gt;查询状态：按task_id查询，也支持通过来源系统＋监管任务编号找回。返回整体执行状态、进度、失败或等待原因，以及对应结果版本；内部运行编号由智能体管理。&lt;/div&gt;&lt;div&gt;获取结果：返回逐明细的种类、数量和费用比较结果、未比较原因及证据引用。监管系统按任务和版本保存、展示；获取失败只重取，不重新识别。&lt;/div&gt;&lt;div&gt;交接边界：执行完成、比较结论与监管系统已获取分别记录；普通查询成功不等于调用方已落库。补证重新核验通过显式请求发起，按④管理新运行。&lt;/div&gt;&lt;div&gt;初期采用提交＋查询；业务复核由监管系统保存，并关联task_id、result_id及结果版本。双方落实鉴权、任务权限和错误返回。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="235" width="1700" x="40" y="3153" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="implementation" name="业务流程与节点说明">
+    <mxGraphModel dx="3275" dy="1733" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1780" pageHeight="4660" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;业务流程与节点说明｜一笔耗材核验任务怎样执行&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;本期主线：01→02→03→04→05→06→07→08；由智能体按连接与分支推进。&lt;/div&gt;&lt;div&gt;04规则不明保留待验证；大模型辅助为后期可选。05取地址，06服务下载识别，07比对，08保存。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="103" width="1700" x="40" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="integration" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;01 字段落实与时间口径｜两种时间分别使用&lt;/div&gt;&lt;div&gt;＊待补：MDTRT_ID、HILIST_CODE、HILIST_NAME、LIST_TYPE、MED_LIST_COD、PRODNAME、CNT、SETL_TIME、MED_PAY_FLAG。&lt;/div&gt;&lt;div&gt;SETL_TIME（缺）：医保结算时间；用于03检查查询窗口及检查时序规则。&lt;/div&gt;&lt;div&gt;UPDATE_TIME：新增条目时间；本期保留来源值，持续增量接入及游标后期建设。&lt;/div&gt;&lt;div&gt;PRIC、DET_ITEM_FEE_SUMAMT：按最新字段清单标缺；接入前核对实表拼写及可用性。&lt;/div&gt;&lt;div&gt;name、cardno、organ_code、organ_name、RPT_NO保留；两种时间不得互相替代。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="231" width="820" x="920" y="2031" as="geometry" />
+        </mxCell>
+        <mxCell id="contract" link="https://docs.apipost.net/docs/detail/6dfae9144079000?target_id=1204a95cb12101&amp;locale=zh-cn" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;已核实的接口链｜按此参数衔接&lt;/div&gt;&lt;div&gt;检查：GET /api/v2/study/list → study_primary_id&lt;/div&gt;&lt;div&gt;序列：GET /api/v2/dicom/series-instance-uid → series_id&lt;/div&gt;&lt;div&gt;影像地址：GET /api/v2/storage/dicom/sop-instance-uid&lt;/div&gt;&lt;div&gt;传 series_id（可选 url_type）→ domain、file_path 与影像 UID&lt;/div&gt;&lt;div&gt;影像地址接口返回下载信息，需再请求下载地址才能取得文件。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="820" x="920" y="2369" as="geometry" />
+        </mxCell>
+        <mxCell id="access-output" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;01 本期读取字段｜来源dwd_dp_settlement_info&lt;/div&gt;&lt;div&gt;患者、医院、就诊及稳定明细标识；耗材目录、种类、CNT、单位、PRIC与DET_ITEM_FEE_SUMAMT。&lt;/div&gt;&lt;div&gt;SETL_TIME为结算时间，缺失则记录待补充；UPDATE_TIME为新增条目时间，不作替代。&lt;/div&gt;&lt;div&gt;MDTRT_ID、RPT_NO按已确认语义保存，多条费用须有明细唯一标识。&lt;/div&gt;&lt;div&gt;按固定核验范围读取并保存快照；后期持续增量方案见第4页。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="308" width="820" x="40" y="2031" as="geometry" />
+        </mxCell>
+        <mxCell id="request-map" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;03 查询参数来源｜按更新后的字段清单&lt;/div&gt;&lt;div&gt;结算表 name → name；cardno → cardno；organ_code → organ_code&lt;/div&gt;&lt;div&gt;结算时间 SETL_TIME + 窗口配置 → begin_time、end_time（必填）。&lt;/div&gt;&lt;div&gt;SETL_TIME暂缺：记录待补充，暂停该时间窗口查询；UPDATE_TIME不作替代。&lt;/div&gt;&lt;div&gt;证件类型配置 → cardtype；确认为身份证时传 01&lt;/div&gt;&lt;div&gt;模态配置 → chk_modality，CT／DR 分别查询&lt;/div&gt;&lt;div&gt;就诊类型 op_em_hp_ex_mark → 同名参数（3 住院／1 门诊）&lt;/div&gt;&lt;div&gt;就诊编号 op_em_hp_ex_no → 同名参数；需核实实表存在且口径一致。&lt;/div&gt;&lt;div&gt;缺少可靠就诊编号时，仅作候选查询；不能用患者相同直接证明本次就诊。&lt;/div&gt;&lt;div&gt;RPT_NO 不作接口入参；organ_name 用于展示、核验。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="308" width="820" x="40" y="2369" as="geometry" />
+        </mxCell>
+        <mxCell id="handoff-04" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;后期大模型分支→05｜本期规则不明直接标待验证交05&lt;/div&gt;&lt;div&gt;分支输入：原检查记录（study_primary_id、proj_name、ckpt_name）、目标关节及任务／结算关联。&lt;/div&gt;&lt;div&gt;模型返回：部位判定、原文依据和无法判断原因；检查主键由程序保管，不让模型生成或改写。&lt;/div&gt;&lt;div&gt;程序处理：复核字段、原文引用及已核实的词典映射，回填对应的原检查记录。&lt;/div&gt;&lt;div&gt;分支输出：保留的检查记录列表。每项含 study_primary_id、target_joint、task_id、run_id、结算快照引用及判定依据。&lt;/div&gt;&lt;div&gt;05 第一步：读取 study_primary_id，调用序列列表 API，取得 series_id 列表。&lt;/div&gt;&lt;div&gt;05 第二步：逐个以 series_id 调用影像地址 API，保留检查→序列→影像关联。&lt;/div&gt;&lt;div&gt;去向：相关／待验证交 05；大模型调用失败保留待验证；仅可靠确认整项无关才排除并留痕。&lt;/div&gt;&lt;div&gt;部位和依据用于内部筛选与审计，不代替 API 主键；只使用已核实的映射配置。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="308" width="820" x="40" y="2802" as="geometry" />
+        </mxCell>
+        <mxCell id="handoff-05" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;05 输出｜影像地址清单及关联信息&lt;/div&gt;&lt;div&gt;清单：manifest_id；每项含 study_primary_id、series_id、影像 UID、原始 DICOM 地址。&lt;/div&gt;&lt;div&gt;关联：task_id、run_id、target_joint、结算快照引用（可多条）；保留序列结构及影像云来源。&lt;/div&gt;&lt;div&gt;清单校验：检查接口响应、必要字段、地址格式及返回 UID 的关联一致性；按影像 UID 去重。&lt;/div&gt;&lt;div&gt;职责边界：不下载文件、不读取 DICOM 头、不解码；不据此判断实际部位、质量或可解码性。&lt;/div&gt;&lt;div&gt;异常处理：接口失败、字段缺失或关联冲突，本期记录待核查；不记作植入物数量 0。&lt;/div&gt;&lt;div&gt;持久化：保存云端稳定引用、UID 及任务关联；06 另存实际输入清单并关联本清单，登记下载与处理状态。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="257" width="820" x="920" y="2802" as="geometry" />
+        </mxCell>
+        <mxCell id="quality-owner" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;06 服务端处理｜本期基础识别&lt;/div&gt;&lt;div&gt;小模型服务下载DICOM、筛选元数据、解码预处理并按约定范围识别。&lt;/div&gt;&lt;div&gt;跨图关联去重及计数必须验证；本期未支持的实际部位、覆盖／可计数增强记未评估。&lt;/div&gt;&lt;div&gt;后台保存request_id、实际输入、服务任务号、原始结果、处理清单及必要版本。&lt;/div&gt;&lt;div&gt;同次执行临时文件可复用；执行结束、记录保存后清理。跨运行结果复用后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="1700" x="40" y="3140" as="geometry" />
+        </mxCell>
+        <mxCell id="audit-strip" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;本期关联与证据留存&lt;/div&gt;&lt;div&gt;来源系统＋监管任务编号↔task_id↔run_id，关联范围／snapshot_id、实际影像清单、request_id及结果版本。&lt;/div&gt;&lt;div&gt;保存基本阶段、错误及必要依据；不要求保存每个节点的可恢复执行现场。检查点及节点尝试账本后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="129" width="1700" x="40" y="1777" as="geometry" />
+        </mxCell>
+        <mxCell id="model-response-contract" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;06 返回约定｜任务状态、输入完整性、比较适用性分开&lt;/div&gt;&lt;div&gt;关联：request_id标识我方逻辑识别请求，关联业务编号与提交配置；本期保存实际输入和结果，完整尝试账本后期建设。服务任务编号有则映射model_job_id；我方补齐内部关联，不要求算法或厂商返回全部业务编号。&lt;/div&gt;&lt;div&gt;执行：我方统一记录status／stage与逐计数单元状态，保留服务原始返回；本期保存原始状态，未知字段如实标记；完整attempt管理后期建设。错误由实际执行组件报告，调用超时不等于远端失败。&lt;/div&gt;&lt;div&gt;完整性：返回约定输入、实际处理、失败及排除清单；按算法计数单元判断，不用文件成功率代替。全部排除记无适用输入，不记植入数量0。&lt;/div&gt;&lt;div&gt;原始结果：raw_type、raw_count、计数粒度及依据；原始0保留，失败／未返回不补0；元数据与像素判定分别保存。&lt;/div&gt;&lt;div&gt;适用性：部位、覆盖、可计数性按实际能力返回；未支持记not_evaluated，仍无法判断记unknown。由07结合业务条件决定是否比较。&lt;/div&gt;&lt;div&gt;版本：模型来源、可核实的模型／预处理／接口版本、能力配置及验证依据；未提供记未知。以上为我方记录要求，对外按已验证契约映射，不能假定厂商全部返回。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="231" width="1700" x="40" y="3375" as="geometry" />
+        </mxCell>
+        <mxCell id="comparison-eligibility" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;07 比较条件与输出｜数量关系不等于植入归属&lt;/div&gt;&lt;div&gt;类别对齐：依据已确认的结算目录与模型标签对应关系，使用统一耗材类别；映射不明则不比较该项，不临时猜测。&lt;/div&gt;&lt;div&gt;本期受控样本由业务／影像人员核实部位、覆盖和计数条件，结合规则保留依据；自动评估后期建设。&lt;br/&gt;比较范围：确认患者、任务关联、目标关节、检查时序（chk_dt对照SETL_TIME）与计数口径；按类别分别比较，有可靠侧别时按约定分组，不跨类别抵扣。&lt;/div&gt;&lt;div&gt;条件分开：种类和数量分别判断能否比较；适用输入与去重规则须明确。未支持能力记未评估，不默认通过，也不按自研／外购分层。&lt;/div&gt;&lt;div&gt;结果：种类＝一致／不一致／未比较；数量＝识别量大于／等于／小于结算量／未比较。可比时差值＝识别量－结算量。&lt;/div&gt;&lt;div&gt;疑点：目标部位未确认、关联不明或计数问题阻断相应比较；保留原始数值，未比较不填差值0。&lt;/div&gt;&lt;div&gt;少量判断：输入覆盖不足、处理不完整或证据不足时，不以较小数量直接告警；模型0不能自动证明未植入。&lt;/div&gt;&lt;div&gt;归属边界：识别更多可能含既往植入物（本院或外院）；数量关系不要求先分离既往植入物，也不能证明本次新增植入。&lt;/div&gt;&lt;div&gt;费用衔接：仅采用可比较的数量和能够对应的结算单价，规则计算折算金额；费用条件、公式与未比较原因见下方费用框。&lt;/div&gt;&lt;div&gt;留痕：原始结果与比较用数量分存，保存单位、去重依据、结算／影像关联、规则与模型版本。07不重新读片。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="308" width="1700" x="40" y="3731" as="geometry" />
+        </mxCell>
+        <mxCell id="result-disposition-closure" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;08 结果交接与人工处理｜本期&lt;/div&gt;&lt;div&gt;保存三项比较结果、未比较原因、证据、task_id、run_id及结果版本；查询失败只重取已保存结果。&lt;/div&gt;&lt;div&gt;识别更多可能含既往植入；少量或费用差异须有充分依据才形成线索，差额不直接认定基金损失。&lt;/div&gt;&lt;div&gt;监管系统展示结果，组织业务／影像人员复核；缺字段或关联问题交数据人员，技术失败交开发运维。&lt;/div&gt;&lt;div&gt;人工确认旧执行结束后，新建run_id从01整项重跑；生成新的识别请求并保留历史。&lt;/div&gt;&lt;div&gt;状态未知先核实，不自动重提；已完成阶段复用、自动恢复及复杂工单调度后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="360" width="1700" x="40" y="4432" as="geometry" />
+        </mxCell>
+        <mxCell id="fee-comparison-rules" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;07 费用计算与比较｜按结算单价折算，08保存，监管系统处置&lt;/div&gt;&lt;div&gt;读取与传递：01读取PRIC、DET_ITEM_FEE_SUMAMT和CNT；02保留逐明细金额、单价、计价单位及快照关联，作为07的结算基准。小模型只提供识别种类和数量，不产生价格。&lt;/div&gt;&lt;div&gt;比较单元：同一任务、同类耗材、同计数／计价单位且能够明确对应的明细或同价组；先去重与确认数量口径，再折算金额，不能把同一识别总量重复用于多条结算明细。&lt;/div&gt;&lt;div&gt;结算基准：结算金额＝对应明细DET_ITEM_FEE_SUMAMT（同价组按唯一明细求和）。按约定精度校验原明细费用是否等于CNT×PRIC；不符时保留原值，费用记未比较并交数据核查。&lt;/div&gt;&lt;div&gt;计算：折算金额＝用于比较的影像识别数量×对应PRIC；金额差额＝折算金额－结算金额。识别更多时照实折算，不将数量截断到结算数量。&lt;/div&gt;&lt;div&gt;结果：按约定金额精度／容差记录折算金额大于／等于／小于结算金额，或未比较；负差额表示结算金额更高，正差额表示折算金额更高。&lt;/div&gt;&lt;div&gt;价格限制：同类存在不同单价、组件／整套无法对应或识别结果无法分配到价格时，费用未比较；不擅自取平均价、最高价，也不按结算数量强行分配识别数量。&lt;/div&gt;&lt;div&gt;独立状态：缺单价／源金额／计价单位或数量不可比时，费用未比较并留原因；原始数量0保留，只有有效且可比的0才折算为0。费用失败不抹去已完成的种类／数量结果。&lt;/div&gt;&lt;div&gt;金额运算：程序使用十进制定点数，配置币种、单价精度、金额舍入与容差并保存版本；退费／冲销须按已确认口径处理，未确认前不按普通正向费用比较。&lt;/div&gt;&lt;div&gt;示例：结算数量2、PRIC＝10,000元、源金额20,000元；可比识别数量1→折算10,000元、差额－10,000元。证据充分时形成费用差异线索，不能直接认定损失10,000元。&lt;/div&gt;&lt;div&gt;解释边界：这是用结算单价对影像识别数量作金额换算，不是影像测得的价格或实际新增植入费用；可能包含既往植入。明细项目费用不自动等于医保基金实际支付额。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="333" width="1700" x="40" y="4069" as="geometry" />
+        </mxCell>
+        <mxCell id="detail-input" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DAE9F5;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;节点详情①｜01—03：读取结算、筛选基准、查询候选检查&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="1936" as="geometry" />
+        </mxCell>
+        <mxCell id="detail-images" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DAE9F5;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;节点详情②｜04—06：检查初筛、影像地址、模型输入与输出&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="2707" as="geometry" />
+        </mxCell>
+        <mxCell id="detail-results" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DAE9F5;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;节点详情③｜07—08：比较条件、费用规则与异常闭环&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="3636" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-25" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacing=12;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;01 数据接入｜本期按固定任务范围&lt;/div&gt;&lt;div&gt;Demo只读参数化SQL或已有接口读取结算。&lt;/div&gt;&lt;div&gt;按明细标识／固定批次查询，保存实际清单、来源键及快照，交02。&lt;/div&gt;&lt;div&gt;本期不建设持续增量；UPDATE_TIME不替代任务范围或SETL_TIME。&lt;/div&gt;&lt;div&gt;SETL_TIME等缺失保留原因，不默认补值。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="430" x="8" y="494" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-26" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacing=16;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;02 结算筛选｜规则&lt;/div&gt;&lt;div&gt;筛选医保支付的医用耗材，按目录/名称映射筛选人工髋／膝关节。&lt;/div&gt;&lt;div&gt;统一类别、CNT和单位，保留逐明细PRIC与费用总额。&lt;/div&gt;&lt;div&gt;传递患者、医院、就诊、目标关节、SETL_TIME及缺失状态。&lt;/div&gt;&lt;div&gt;保留明细／任务／快照关联；价格缺失只阻断费用比较。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="260" width="358" x="483" y="509" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-27" link="https://docs.apipost.net/docs/detail/6dfae7d97c79000?locale=zh-cn&amp;target_id=444ee13" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacing=16;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;03 获取检查列表｜API＋规则&lt;/div&gt;&lt;div&gt;按02患者、医院、SETL_TIME和可用就诊信息构造查询。&lt;/div&gt;&lt;div&gt;校验患者、医院、就诊、模态及时间；异常保留原因。&lt;/div&gt;&lt;div&gt;输出检查主键、部位原文、检查时间及任务关联。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="215" width="375" x="889" y="532" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-28" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacing=16;fontStyle=0;fontColor=default;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;04 检查部位初筛｜规则&lt;/div&gt;&lt;div&gt;输入检查记录、部位原文与目标关节。&lt;/div&gt;&lt;div&gt;确认相关：保留并交05。&lt;/div&gt;&lt;div&gt;确认整项无关：排除并留依据。&lt;/div&gt;&lt;div&gt;语义歧义／缺信息：待验证交05。&lt;/div&gt;&lt;div&gt;本期保留主键与任务关联。&lt;/div&gt;&lt;div&gt;大模型辅助为后期可选分支。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="385" x="1305.5" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-29" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;align=left;verticalAlign=top;spacing=16;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;后期可选｜大模型解释文本&lt;/div&gt;&lt;div&gt;本期不启用该增强分支。&lt;/div&gt;&lt;div&gt;规则不能确认时，原记录标待验证交05。&lt;/div&gt;&lt;div&gt;后期返回部位判定与原文依据，由程序校验；主键保持不变。&lt;/div&gt;&lt;div&gt;仅可靠确认整项无关才排除并留痕。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="235" width="350" x="1323" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-30" link="https://docs.apipost.net/docs/detail/6dfaead25070000?target_id=11ffcb2c7120a1&amp;locale=zh-cn" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacing=16;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;05 获取影像地址与清单校验&lt;/div&gt;&lt;div&gt;以study_primary_id取序列列表，再以series_id取影像地址。&lt;/div&gt;&lt;div&gt;校验响应、地址及标识，按UID去重。&lt;/div&gt;&lt;div&gt;保留检查→序列→影像及结算任务关联，交06。&lt;/div&gt;&lt;div&gt;本节点不下载、不解码、不判实际部位或质量。&lt;/div&gt;&lt;div&gt;地址失效记录待核查；自动刷新重试后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="300" width="350" x="1323" y="1173" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-31" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;align=left;verticalAlign=top;spacing=16;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;06 小模型识别调用与结果整理&lt;/div&gt;&lt;div&gt;程序保存request_id、输入与业务关联；调用小模型API，接收或查询结果。&lt;/div&gt;&lt;div&gt;小模型服务下载DICOM，筛选元数据、解码、预处理、识别及已验证计数。&lt;/div&gt;&lt;div&gt;返回原始种类／数量、状态、实际处理／排除／失败清单与证据。&lt;/div&gt;&lt;div&gt;本期验证跨图关联去重；失败不补0，未评估不默认通过，交07。&lt;/div&gt;&lt;div&gt;部位／覆盖／可计数性自动评估为后期增强。&lt;/div&gt;&lt;div&gt;服务管理同次临时文件；执行结束且留痕后清理，跨运行复用后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="461" width="368" x="897" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-32" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacing=16;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;07 种类、数量与费用比对&lt;/div&gt;&lt;div&gt;核对关联、部位、时序、类别、处理状态及计数口径。&lt;/div&gt;&lt;div&gt;种类：一致／不一致／未比较。&lt;/div&gt;&lt;div&gt;数量：大于／等于／小于结算量，或未比较。&lt;/div&gt;&lt;div&gt;费用：可比识别量×对应单价，与结算金额比较。&lt;/div&gt;&lt;div&gt;输出结果、数值、差额、依据及未比较原因；失败不补0。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="300" width="350" x="462" y="1173" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-33" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacing=16;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;08 结果保存与查询｜本期&lt;/div&gt;&lt;div&gt;保存逐明细种类、数量、费用结果、原因、证据及run_id／版本。&lt;/div&gt;&lt;div&gt;符合条件的差异形成复核线索；失败不补0，未比较保留原因。&lt;/div&gt;&lt;div&gt;必要结果保存成功后标记完成；监管系统查询展示并组织复核。&lt;/div&gt;&lt;div&gt;失败或状态未知先人工核实，确认旧执行结束后新run_id从01重跑。&lt;/div&gt;&lt;div&gt;旧结果保留；本期不跨运行复用、不自动续跑。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="357" width="350" x="37" y="1173" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-34" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#B7C6D7;strokeWidth=1.5;fontColor=#263C53;align=left;verticalAlign=top;spacing=16;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;实现分工｜本期核心链路&lt;/div&gt;&lt;div&gt;API：任务受理、范围固定、基本去重和查询。&lt;/div&gt;&lt;div&gt;Worker：领取整项运行，经HTTP启动智能体；不逐节点调度。&lt;/div&gt;&lt;div&gt;智能体：按连接和条件执行01—08，传递任务关联。&lt;/div&gt;&lt;div&gt;公共模块：保存状态、错误、必要证据和08结果。&lt;/div&gt;&lt;div&gt;小模型服务：下载、筛选、解码、预处理、识别和已验证计数。&lt;/div&gt;&lt;div&gt;后期：大模型辅助、检查点、自动续跑及跨运行复用。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="790" x="14" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-35" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#5B7691;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#3C5269;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="m0Uqv87WW3kWX2MK9X65-26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-36" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#5B7691;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#3C5269;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="m0Uqv87WW3kWX2MK9X65-27" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-37" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#5B7691;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#3C5269;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="m0Uqv87WW3kWX2MK9X65-28" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-38" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;fontColor=#3C5269;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;fontSize=17;fontFamily=Microsoft YaHei;dashed=1;strokeColor=#b3a074;" target="m0Uqv87WW3kWX2MK9X65-29" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;后期可选分支&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0667" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1498" y="848" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-39" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;fontColor=#3C5269;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;fontSize=17;fontFamily=Microsoft YaHei;dashed=1;strokeColor=#b3a074;" target="m0Uqv87WW3kWX2MK9X65-30" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;相关／待验证&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="0.0476" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1498" y="1138" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-40" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#46A08E;fontColor=#3C5269;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.3;fontSize=17;fontFamily=Microsoft YaHei;" target="m0Uqv87WW3kWX2MK9X65-30" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;相关／待验证&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0007" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1727" y="655" />
+              <mxPoint x="1727" y="1307" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-41" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-30" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;strokeColor=#5B7691;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontSize=17;fontFamily=Microsoft YaHei;" target="m0Uqv87WW3kWX2MK9X65-31" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;地址清单&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0066" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-42" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#5B7691;fontColor=#3C5269;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontSize=17;fontFamily=Microsoft YaHei;" target="m0Uqv87WW3kWX2MK9X65-32" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;结果＋状态&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="0.5388" y="-28" as="geometry">
+            <mxPoint x="9" y="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="851.2" y="1327" />
+              <mxPoint x="851.2" y="1323" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-43" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#5B7691;fontColor=#3C5269;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontSize=17;fontFamily=Microsoft YaHei;" target="m0Uqv87WW3kWX2MK9X65-33" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;判定结果&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-44" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#46A08E;fontColor=#3C5269;labelBackgroundColor=#FFFFFF;exitX=0.381;exitY=1.008;entryX=0.5;entryY=0;dashed=1;fontSize=17;fontFamily=Microsoft YaHei;exitDx=0;exitDy=0;exitPerimeter=0;" target="m0Uqv87WW3kWX2MK9X65-32" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;结算基准（含单价／费用）&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.4633" y="-16" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="619.5" y="799" />
+              <mxPoint x="857" y="799" />
+              <mxPoint x="857" y="1126.75" />
+              <mxPoint x="637" y="1126.75" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-45" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;align=left;verticalAlign=top;spacing=12;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;小模型服务｜本期识别核心&lt;/div&gt;&lt;div&gt;下载、元数据筛选、解码、预处理。&lt;/div&gt;&lt;div&gt;识别耗材种类、约定范围数量及证据；验证跨图关联去重。&lt;/div&gt;&lt;div&gt;返回实际处理／排除／失败清单。&lt;/div&gt;&lt;div&gt;本期固定低并发；自动部位／覆盖评估、扩容及自动恢复后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="417" x="883" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-46" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-45" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;dashed=1;strokeColor=#D3A04B;labelBackgroundColor=#FFFFFF;exitX=0.461;exitY=1.002;entryX=0.5;entryY=0;exitDx=0;exitDy=0;exitPerimeter=0;fontSize=17;fontFamily=Microsoft YaHei;" target="m0Uqv87WW3kWX2MK9X65-31" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;能力前提&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="0.0162" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-47" edge="1" parent="1" source="m0Uqv87WW3kWX2MK9X65-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="254.86" y="494.67" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0Uqv87WW3kWX2MK9X65-48" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;流程入口｜本期API受理，Worker启动01—08&lt;/div&gt;&lt;div&gt;API校验、去重，保存task_id、run_id、固定范围及待执行状态，提交后返回受理状态。&lt;/div&gt;&lt;div&gt;单Worker领取未启动run_id，事务外HTTP调用智能体；智能体推进01—08。&lt;/div&gt;&lt;div&gt;确认失败／中断后人工处理，旧执行结束后新run_id从01整项重跑；状态未知不自动重提。&lt;/div&gt;&lt;div&gt;后期再建逐节点检查点、续跑、跨运行复用与自动恢复。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="939" x="20" y="270" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="scope-relations" name="数据关联与影像筛选范围">
+    <mxGraphModel dx="5284" dy="2832" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1780" pageHeight="2632" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="scope-title" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;数据关联与影像筛选范围｜先关联，再逐层筛选&lt;/div&gt;&lt;div&gt;按同一任务、同一次运行说明。左侧沿数据链阅读，右侧解释边界与分流；业务处置细节见第2页，反查字段见第4页。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="103" width="1700" x="40" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;01｜本次任务范围内的结算明细&lt;/div&gt;&lt;div&gt;依据监管任务的明细标识／固定批次范围，从源表或已导入数据取得。&lt;/div&gt;&lt;div&gt;保存实际明细清单与快照；保留耗材、数量、单价／费用及SETL_TIME（缺），此时尚无影像。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="129" width="820" x="40" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;02｜待核验耗材明细&lt;/div&gt;&lt;div&gt;医保＋医用耗材＋人工髋／膝关节。&lt;/div&gt;&lt;div&gt;保留种类、数量／单位、单价、明细费用、目标关节及查询信息。&lt;/div&gt;&lt;div&gt;是本次任务结算明细的子集；保留来源关联。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="820" x="920" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="data-boundary" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;核验目标｜医保耗材结算 ↔ 真实影像&lt;/div&gt;&lt;div&gt;结算明细与候选检查是查询关联，不是集合包含。&lt;/div&gt;&lt;div&gt;02提供医保耗材种类、数量、单价及明细费用基准。&lt;/div&gt;&lt;div&gt;后续查找相关 DICOM，比较植入物识别结果；不筛检查费的支付方式。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="1700" x="40" y="526" as="geometry" />
+        </mxCell>
+        <mxCell id="c0" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;03｜接口返回的候选检查&lt;/div&gt;&lt;div&gt;用 02 的患者、医院和时间范围查询；可靠就诊字段可一并传入。&lt;/div&gt;&lt;div&gt;返回 study_primary_id 等信息，尚未下载 DICOM；目标关节与任务关联由程序保留。&lt;/div&gt;&lt;div&gt;一个任务可关联多项检查；一项检查可含多个序列和部位。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="820" x="40" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="candidate-note" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;接口候选检查可能包含的范围&lt;/div&gt;&lt;div&gt;查询范围内可能还有其他部位、其他次就诊的检查。&lt;/div&gt;&lt;div&gt;名称含髋／膝也不保证所有下属影像均覆盖目标。&lt;/div&gt;&lt;div&gt;03 没有按“结算耗材种类／数量”直接筛影像的接口参数。&lt;/div&gt;&lt;div&gt;接口筛选过的条件仍应与任务核对，避免错误关联。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="820" x="920" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;03 后置校验｜符合任务约束的检查&lt;/div&gt;&lt;div&gt;校验患者、医院、就诊类型／编号、CT／DR与检查时间。&lt;/div&gt;&lt;div&gt;住院：chk_dt &amp;lt; SETL_TIME；普通门诊：chk_dt &amp;gt; SETL_TIME。&lt;/div&gt;&lt;div&gt;SETL_TIME为结算时间（暂缺），另受配置窗口约束；其他就诊类型不套用门诊规则。&lt;/div&gt;&lt;div&gt;通过者是候选检查的子集；SETL_TIME缺失不能用UPDATE_TIME代替，相关查询与时序核对待补充。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="820" x="40" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="association-review" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;关联／数据异常分流&lt;/div&gt;&lt;div&gt;明确无关 → 排除并留痕。关联不明／候选为空 → 核查。&lt;/div&gt;&lt;div&gt;SETL_TIME缺失 → 数据对接人员补充；当前查询窗口不成立。&lt;/div&gt;&lt;div&gt;保留结算任务及原因，不把未查询或无影像记为数量0。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="820" x="920" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;04｜检查级部位初筛 → 保留的检查记录&lt;/div&gt;&lt;div&gt;输入：03 校验后的检查记录（study_primary_id、proj_name、ckpt_name）及 02 的目标关节。&lt;/div&gt;&lt;div&gt;相关：保留；可靠确认整项无关：排除并留痕；文本有歧义本期保留待验证；大模型辅助后期建设。&lt;/div&gt;&lt;div&gt;大模型未启用／调用失败、缺信息或仍有歧义：保留待验证，不因缺少髋／膝关键词直接排除。&lt;/div&gt;&lt;div&gt;输出：相关和待验证的检查记录；保留主键、目标关节、任务／结算关联及判定依据。&lt;/div&gt;&lt;div&gt;CKPT_CODE 如后续确认可用再接入规则；当前不假设检查列表 API 已返回该字段。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="820" x="40" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="excluded" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FDEDED;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;排除：可靠确认不覆盖目标部位&lt;/div&gt;&lt;div&gt;排除当前检查，记录理由；不据此判定结算异常。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="103" width="1700" x="40" y="1365" as="geometry" />
+        </mxCell>
+        <mxCell id="optional-llm" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F3EDFD;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;后期可选｜大模型文本辅助&lt;/div&gt;&lt;div&gt;本期规则不能确定时保留待验证及原文，不默认排除或通过。&lt;/div&gt;&lt;div&gt;后期由模型返回判定及依据，经程序校验后回填，主键不变。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="820" x="920" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="i2" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;05｜获取影像地址与清单校验&lt;/div&gt;&lt;div&gt;输入：保留的检查记录；study_primary_id → series_id → 原始 DICOM 地址。&lt;/div&gt;&lt;div&gt;程序校验接口响应、必要字段、地址格式与 UID 关联；按影像 UID 去重。&lt;/div&gt;&lt;div&gt;不下载、不读文件头、不解码；不做实际部位或质量筛选。&lt;/div&gt;&lt;div&gt;输出：候选影像地址清单；保留检查／序列／影像标识、目标关节、任务关联与校验状态。&lt;/div&gt;&lt;div&gt;清单可交接，不代表影像覆盖目标、可以解码或质量合格。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="820" x="40" y="1498" as="geometry" />
+        </mxCell>
+        <mxCell id="coverage-review" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;05 异常分流｜接口、地址与关联&lt;/div&gt;&lt;div&gt;接口失败、字段缺失或关联冲突本期记录待核查；自动重试后期建设。&lt;/div&gt;&lt;div&gt;部位待验证项继续交 06；05 不按文件内容排除影像。&lt;/div&gt;&lt;div&gt;无可用清单不代表植入物数量 0。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="820" x="920" y="1498" as="geometry" />
+        </mxCell>
+        <mxCell id="sets" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;集合关系｜使用具体名称，不再使用集合代号&lt;/div&gt;&lt;div&gt;结算：待核验耗材明细 ⊆ 本次任务结算明细 ⊆ 数据源结算明细。检查：保留的检查记录 ⊆ 符合任务约束的检查 ⊆ 接口候选检查。&lt;/div&gt;&lt;div&gt;跨类型：结算与检查是任务关联；检查向下属影像一对多展开，不把结算记录当成影像集合。&lt;/div&gt;&lt;div&gt;影像：实际推理影像 ⊆ 元数据初筛后候选影像 ⊆ 候选影像地址清单所指影像 ⊆ 保留检查下属影像 ⊆ 接口候选检查下属影像。&lt;/div&gt;&lt;div&gt;上述包含关系按同一次运行、同一批候选数据和影像 UID 计；尚未展开的下属影像范围是逻辑范围，不代表已下载或已枚举。&lt;/div&gt;&lt;div&gt;自研／外购运行的输入不预设互为子集；原始影像与预处理派生输入分别关联。集合为空不代表植入物数量为 0。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="1700" x="40" y="1993" as="geometry" />
+        </mxCell>
+        <mxCell id="example" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;示例｜原始数量、比较条件与告警分别记录&lt;/div&gt;&lt;div&gt;① 结算人工膝关节1，识别1，但目标部位仅写“下肢”且无其他确认依据：保存原始数量，数量记未比较（目标部位未确认），交影像复核任务。&lt;/div&gt;&lt;div&gt;② 同类、同口径且比较条件满足，结算1、识别2：记识别数量大于结算数量，差值＋1；不触发少量告警，可能含既往植入但不据此确认归属。&lt;/div&gt;&lt;div&gt;③ 同类、同口径，结算2、识别1：证据支持目标范围内的少量判断时形成风险线索；覆盖不足或计数依据不明时，记录未比较及原因。&lt;/div&gt;&lt;div&gt;④ 无候选影像、全部排除或处理失败：不补0，保存具体原因；按数据、影像或技术问题交对应责任人处理。&lt;/div&gt;&lt;div&gt;原始0保留；数量与种类分别比较，自研／外购采用同一规则，未评估不默认通过。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="1700" x="40" y="2387" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-suitability" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;06｜本期模型服务下载与基础识别&lt;/div&gt;&lt;div&gt;小模型服务下载、筛选元数据并解码预处理，按约定计数范围识别。&lt;/div&gt;&lt;div&gt;后台以request_id保存实际输入、服务任务号、原始结果及处理清单。&lt;/div&gt;&lt;div&gt;实际部位、覆盖与可计数自动评估后期建设；本期未支持记未评估。&lt;/div&gt;&lt;div&gt;本期用人工核实的样本和固定规则确认比较前提并留痕，交07核对；证据不足保留未比较原因。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="230" width="820" x="40" y="1733" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-quality-note" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF5E3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;07—08与本期结果交接&lt;/div&gt;&lt;div&gt;07按本次识别结果与依据比较；08保存结果、原因及run_id／版本，监管查询并人工复核。&lt;/div&gt;&lt;div&gt;失败／无输入不补0，未评估不默认通过。&lt;/div&gt;&lt;div&gt;确认旧执行结束后新run_id从01整项重跑；跨运行复用与自动续跑后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="820" x="920" y="1733" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-fee-note" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;费用属性不改变影像集合&lt;/div&gt;&lt;div&gt;PRIC、DET_ITEM_FEE_SUMAMT和CNT来自结算快照，随任务保留；不传给检查／序列／影像API，也不用于筛除影像。&lt;/div&gt;&lt;div&gt;07用可比识别数量和明确对应的结算单价折算金额；同一识别数量不重复分配到多条明细。费用公式、异常处理见第2页，复算字段见第4页。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="129" width="1700" x="40" y="2228" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-time-rules" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;任务范围与时间口径｜本期固定范围&lt;/div&gt;&lt;div&gt;监管任务明确本次明细或固定批次，01保存实际清单与快照；本期不运行持续增量导入。&lt;/div&gt;&lt;div&gt;03按患者、医院、就诊与SETL_TIME查询；UPDATE_TIME不替代结算时间。&lt;/div&gt;&lt;div&gt;缺字段留原因、人工补齐后明确重跑；持续增量与游标恢复后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="1700" x="40" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-set-filter" edge="1" parent="1" source="s0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#64839D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=17;fontFamily=Microsoft YaHei;" target="s1" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;筛选后子集&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="audit-persistence" name="数据存储与阶段建设安排">
+    <mxGraphModel dx="1308" dy="693" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1780" pageHeight="3459" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="audit-title" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:22px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;数据存储与阶段建设安排&lt;/div&gt;&lt;div&gt;本期：任务、范围、基本状态、必要证据和结果可追溯。&lt;/div&gt;&lt;div&gt;后期：逐节点检查点、自动续跑、跨运行结果复用、自动恢复调度及持续增量；本期不实施。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="129" width="1700" x="40" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="section-1" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;① 存储分工｜正式记录、原片与临时文件分开&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="db-role" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;PostgreSQL｜本期任务、运行与结果&lt;/div&gt;&lt;div&gt;任务：监管编号、task_id、run_id、固定范围、待执行状态及领取信息。&lt;/div&gt;&lt;div&gt;证据：结算快照、实际影像引用、模型请求与原始结果、比较结果和版本。&lt;/div&gt;&lt;div&gt;状态：等待、运行、完成、部分失败、失败或待确认，保留基本阶段和错误。&lt;/div&gt;&lt;div&gt;节点检查点、心跳接管及自动重试队列后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="820" x="40" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-boundary" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF6DF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;存储原则｜本期必要留痕，后期自动恢复&lt;/div&gt;&lt;div&gt;保留核验依据与结果，按run_id关联；不要求逐节点保存可恢复现场。人工复核由监管系统记录。&lt;/div&gt;&lt;div&gt;保存证据不等于自动续跑，读取同次结果不等于跨运行复用。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="103" width="1700" x="40" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="section-2" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;② 记录如何关联｜监管任务 → 核验范围／快照 → 运行／节点 → 影像与结果&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="647" as="geometry" />
+        </mxCell>
+        <mxCell id="identity" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;稳定来源与不可混淆的时间&lt;/div&gt;&lt;div&gt;来源：source_system＋source_table＋source_row_id；费用明细稳定唯一键须落实。MDTRT_ID用于约定的就诊／结算关联，不能替代费用明细唯一键；RPT_NO为申请单关联。&lt;/div&gt;&lt;div&gt;快照：snapshot_id保存当时原始字段、缺失项、读取批次及时间，后续以引用访问。&lt;/div&gt;&lt;div&gt;UPDATE_TIME＝新增条目时间，用于后期增量接入；SETL_TIME＝医保结算时间（暂缺），用于检查窗口与时序，不能互相替代。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="1700" x="40" y="742" as="geometry" />
+        </mxCell>
+        <mxCell id="identity-chain" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;监管任务与内部运行&lt;/div&gt;&lt;div&gt;来源系统＋监管任务编号↔task_id。&lt;/div&gt;&lt;div&gt;run_id关联范围、快照、请求及结果。&lt;/div&gt;&lt;div&gt;本期按基本阶段记日志和错误。&lt;/div&gt;&lt;div&gt;节点尝试账本后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="510" x="40" y="926" as="geometry" />
+        </mxCell>
+        <mxCell id="manifest-chain" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;检查与实际模型输入&lt;/div&gt;&lt;div&gt;study_primary_id → series_id → 影像UID／云端引用。&lt;/div&gt;&lt;div&gt;manifest_id：清单，关联request_id识别请求。&lt;/div&gt;&lt;div&gt;ris_study_id另存，不替代API主键。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="510" x="635" y="926" as="geometry" />
+        </mxCell>
+        <mxCell id="result-chain" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;结果与人工处置关联&lt;/div&gt;&lt;div&gt;result_id＋版本关联run_id、结算基准&lt;/div&gt;&lt;div&gt;与request_id对应的识别结果。&lt;/div&gt;&lt;div&gt;监管系统按任务／结果／版本保存复核。&lt;/div&gt;&lt;div&gt;任务与快照、影像通过关联表连接。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="510" x="1230" y="926" as="geometry" />
+        </mxCell>
+        <mxCell id="section-3" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;③ 本期必要证据｜记录依据，不建设逐节点检查点&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="1136" as="geometry" />
+        </mxCell>
+        <mxCell id="steps-early" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;01—04｜本期结算与检查依据&lt;/div&gt;&lt;div&gt;01保存固定范围、实际明细、来源键、快照及缺失字段。&lt;/div&gt;&lt;div&gt;02保存筛选结果及必要规则依据，数量／单价引用原明细。&lt;/div&gt;&lt;div&gt;03保存候选检查、患者／就诊／时间关联依据及异常。&lt;/div&gt;&lt;div&gt;04保存保留／排除／待验证原因和原文。&lt;/div&gt;&lt;div&gt;持续增量、大模型辅助及完整节点执行现场后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="257" width="820" x="40" y="1231" as="geometry" />
+        </mxCell>
+        <mxCell id="steps-late" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;05—08｜本期输入、识别与比较证据&lt;/div&gt;&lt;div&gt;05保存检查→序列→影像UID、地址清单及校验依据。&lt;/div&gt;&lt;div&gt;06保存request_id、服务任务号（如有）、实际处理／排除／失败清单、原始种类／数量、计数范围、证据及可取得版本。&lt;/div&gt;&lt;div&gt;07保存三项比较结果、两侧数值、差额、规则依据及未比较原因。&lt;/div&gt;&lt;div&gt;08保存run_id／结果版本及证据引用，必要结果落库后标记完成。&lt;/div&gt;&lt;div&gt;不要求每个节点形成可恢复快照；高级尝试账本后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="320" width="820" x="920" y="1231" as="geometry" />
+        </mxCell>
+        <mxCell id="fee-audit-fields" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF6DF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;07费用复算与结果口径｜作为节点档案的一部分，不再重复存一套全流程数据&lt;/div&gt;&lt;div&gt;基准：关联原始CNT、PRIC、DET_ITEM_FEE_SUMAMT、币种／单位与唯一明细；保存比较分组、价格对应关系、识别数量来源及去重依据。&lt;/div&gt;&lt;div&gt;公式：折算金额＝可比识别数量×对应结算单价；金额差额＝折算金额－结算金额。保存原金额与CNT×PRIC的校验状态、十进制精度、舍入、容差及规则版本；不覆盖原值。&lt;/div&gt;&lt;div&gt;状态：种类一致／不一致／未比较；数量和费用分别记录识别量／折算额相对结算基准的大于／等于／小于／未比较。原始0保留；失败不补0；不可比数值与差额为null。&lt;/div&gt;&lt;div&gt;限制：多价无法对应、单位不明或输入证据不足时记录未比较原因；未评估不当通过。识别更多可能含既往植入，金额差额不等于已认定基金损失。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="1700" x="40" y="1581" as="geometry" />
+        </mxCell>
+        <mxCell id="section-4" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;④ 本期写入与交接｜先保存任务，再启动；结果落库后完成&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="1791" as="geometry" />
+        </mxCell>
+        <mxCell id="write-commit" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;本期写入与启动职责&lt;/div&gt;&lt;div&gt;API：校验去重，短事务保存task_id、run_id、范围和待执行记录，提交后返回。&lt;/div&gt;&lt;div&gt;Worker：领取未启动run_id并提交；事务外HTTP调用Langflow；不逐节点领取任务。&lt;/div&gt;&lt;div&gt;Langflow：按配置推进01—08，公共模块保存阶段状态和错误。&lt;/div&gt;&lt;div&gt;06：提交前保存请求关联，记录服务任务号及原始结果。&lt;/div&gt;&lt;div&gt;08：必要结果与证据落库后标记完成；保存失败不能当作核验完成。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="257" width="820" x="40" y="1886" as="geometry" />
+        </mxCell>
+        <mxCell id="recovery" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;本期异常与人工整项重跑&lt;/div&gt;&lt;div&gt;可捕获的错误记录失败或待确认；进程突退可能保留最后状态，由人员核实更新。&lt;/div&gt;&lt;div&gt;调用超时或受理未知不自动重提，先核实远端任务。&lt;/div&gt;&lt;div&gt;确认旧执行结束后，新run_id从01重跑；保留旧结果，不自动引用旧阶段。&lt;/div&gt;&lt;div&gt;后期再建检查点、节点续跑、阶段复用、心跳接管与自动恢复调度。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="1700" x="40" y="2529" as="geometry" />
+        </mxCell>
+        <mxCell id="ingestion-checkpoint" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF6DF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;本期基本去重与后期增强&lt;/div&gt;&lt;div&gt;本期以来源系统＋监管编号防重复建单；固定范围、run_id、request_id和结果版本保持关联。&lt;/div&gt;&lt;div&gt;同一请求结果查询只读取已有数据；人工整项重跑是新的运行。&lt;/div&gt;&lt;div&gt;后期：到期重试扫描、超时自动接管、节点尝试账本、跨运行复用及完整恢复策略。&lt;/div&gt;&lt;div&gt;本地去重不保证远端推理绝不重复；状态未知先核实。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="1700" x="40" y="2739" as="geometry" />
+        </mxCell>
+        <mxCell id="section-5" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;⑤ 后期建设｜自动恢复、节点检查点及持续增量&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="2173" as="geometry" />
+        </mxCell>
+        <mxCell id="object-role" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;本期影像与临时文件&lt;/div&gt;&lt;div&gt;原始DICOM留影像云，业务库保存UID、来源引用、实际输入及必要证据。&lt;/div&gt;&lt;div&gt;小模型服务管理本次执行的临时文件；执行结束、留痕完成且无人使用后清理。&lt;/div&gt;&lt;div&gt;同次执行可复用临时文件；跨运行缓存／结果复用及自动清理调度后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="820" x="40" y="3044" as="geometry" />
+        </mxCell>
+        <mxCell id="review-refetch" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;复核时如何重新查看&lt;/div&gt;&lt;div&gt;根据保存的云端引用与当时的SOP UID定位原片；下载后可用校验和核对文件一致性。&lt;/div&gt;&lt;div&gt;从任一识别结果或影像，可沿下方关联回到当时结算快照。复核更正追加记录；源影像继续由影像云留存。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="820" x="920" y="3044" as="geometry" />
+        </mxCell>
+        <mxCell id="rev-image" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;影像／识别&lt;/div&gt;&lt;div&gt;云来源＋影像UID／校验和&lt;/div&gt;&lt;div&gt;manifest_id → request_id（我方识别请求）&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="129" width="510" x="40" y="3279" as="geometry" />
+        </mxCell>
+        <mxCell id="rev-run" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;运行／监管任务&lt;/div&gt;&lt;div&gt;run_id → task_id → 来源系统／监管任务编号。&lt;/div&gt;&lt;div&gt;关联节点依据、结果版本与监管处置记录。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="140" width="510" x="635" y="3279" as="geometry" />
+        </mxCell>
+        <mxCell id="rev-source" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;当时的结算&lt;/div&gt;&lt;div&gt;任务明细关联 → snapshot_id&lt;/div&gt;&lt;div&gt;source_row_id、MDTRT_ID、RPT_NO&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="129" width="510" x="1230" y="3279" as="geometry" />
+        </mxCell>
+        <mxCell id="section-6" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;⑥ 原片反查与历史审计｜结果可回到当时结算和实际输入&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="2949" as="geometry" />
+        </mxCell>
+        <mxCell id="time-ingestion-rules" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EAF7F3;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;持续增量接入【后期建设，本期不实施】&lt;/div&gt;&lt;div&gt;本期按任务明确的明细或固定批次读取结算，不依赖全局增量游标。&lt;/div&gt;&lt;div&gt;后期按UPDATE_TIME＋稳定明细唯一键分页，快照与游标同事务提交，配置防漏与对账。&lt;/div&gt;&lt;div&gt;增量接入进度与业务核验范围分别保存，不以“下一批”代替本次任务范围。&lt;/div&gt;&lt;div&gt;SETL_TIME始终是结算时间，UPDATE_TIME不能替代；缺字段保留原因。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="231" width="1700" x="40" y="2268" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-files" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;本期影像云与临时空间&lt;/div&gt;&lt;div&gt;影像云长期保留原片；业务库保存输入关联和结果证据。&lt;/div&gt;&lt;div&gt;小模型服务在本次执行期间下载、解码、预处理；结束并留痕后清理。&lt;/div&gt;&lt;div&gt;不永久复制全量原片；跨运行复用后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="820" x="920" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="commit-example" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#EDF5FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;本期交接示例&lt;/div&gt;&lt;div&gt;受理：同号同内容返回已有任务，同号不同内容冲突；保存后返回受理。&lt;/div&gt;&lt;div&gt;执行：Worker启动整项流程，外部调用不占长事务；Langflow推进节点。&lt;/div&gt;&lt;div&gt;失败：记录原因或待确认，人工确认后新run_id从01重跑。&lt;/div&gt;&lt;div&gt;获取：查询已保存结果，不触发重新执行；自动交接补偿后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="220" width="820" x="920" y="1886" as="geometry" />
+        </mxCell>
+        <mxCell id="audit-assoc-1" edge="1" parent="1" source="identity-chain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#64839D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=17;fontFamily=Microsoft YaHei;" target="manifest-chain" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;关联&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="audit-assoc-2" edge="1" parent="1" source="manifest-chain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#64839D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=17;fontFamily=Microsoft YaHei;" target="result-chain" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;关联&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reverse-1" edge="1" parent="1" source="rev-image" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#64839D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=17;fontFamily=Microsoft YaHei;" target="rev-run" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;反查&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reverse-2" edge="1" parent="1" source="rev-run" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#64839D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=17;fontFamily=Microsoft YaHei;" target="rev-source" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;反查&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="regulator-integration" name="监管系统对接与总体架构">
+    <mxGraphModel dx="2183" dy="1155" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1842" pageHeight="2720" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="integration-title" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F0F5FA;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:22px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;监管系统对接与本期总体架构&lt;/div&gt;&lt;div&gt;API保存监管任务，单Worker领取并HTTP启动智能体；01—08结果落库后供监管查询与复核。&lt;/div&gt;&lt;div&gt;本期打通核心链路；检查点、自动续跑、跨运行复用及自动恢复后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="1700" x="40" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="architecture-heading" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontStyle=1;verticalAlign=middle;spacing=14;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;① 智能核验系统总体架构与交互图&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1700" x="40" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="backend-boundary" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F7FAFD;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;dashed=1;strokeColor=#7899B5;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体后台&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="660" width="840" x="550" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="regulator" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F1F4F7;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;原监管系统&lt;/div&gt;&lt;div&gt;前端：选择范围、展示证据&lt;/div&gt;&lt;div&gt;后端：提交任务、查询结果&lt;/div&gt;&lt;div&gt;人工复核与业务处置&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="185" width="310" x="60" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="common" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#E3EFF9;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;后台公共模块【本期拟建】&lt;/div&gt;&lt;div&gt;API受理、去重、保存与查询&lt;/div&gt;&lt;div&gt;单Worker领取整项运行&lt;/div&gt;&lt;div&gt;HTTP启动智能体&lt;/div&gt;&lt;div&gt;失败留痕，人工确认后重跑&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="225" width="350" x="590" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="verification-flow" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体核验流程｜01—08&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="483" width="340" x="1010" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-steps" parent="verification-flow" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;数据处理与规则核验&lt;/div&gt;&lt;div&gt;01—05：接入、筛选及地址获取&lt;/div&gt;&lt;div&gt;06耗材识别、07规则比对、08结果保存与交接，供监管系统查询&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="161.00000000000003" width="300" x="20" y="80.00103448275863" as="geometry" />
+        </mxCell>
+        <mxCell id="model-adapter" parent="verification-flow" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;06 影像处理与耗材识别&lt;/div&gt;&lt;div&gt;整理影像清单、目标范围及任务关联；提交影像引用与识别配置&lt;/div&gt;&lt;div&gt;查询状态，整理识别结果及证据&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="167.9489677419355" width="300" x="20" y="289.99619354838717" as="geometry" />
+        </mxCell>
+        <mxCell id="model-service" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F1F4F7;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;小模型识别服务&lt;/div&gt;&lt;div&gt;按地址获取影像，按约定完成元数据筛选、解码与预处理；&lt;/div&gt;&lt;div&gt;识别耗材种类与数量，返回实际处理清单、状态、结果及证据&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="190" width="290" x="1512" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="database" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#E8F3ED;strokeColor=#A6BED3;strokeWidth=1.2;fontFamily=Microsoft YaHei;fontColor=#243B53;fontSize=18;align=left;verticalAlign=top;spacing=18;shape=cylinder3;size=16;boundedLbl=1;" value="" vertex="1">
+          <mxGeometry height="170" width="350" x="590" y="735" as="geometry" />
+        </mxCell>
+        <mxCell id="database-caption" parent="database" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;strokeColor=none;spacing=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;PostgreSQL&lt;/div&gt;&lt;div&gt;监管任务映射、范围及快照&lt;/div&gt;&lt;div&gt;运行、基本阶段、结果及证据引用&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="314" x="18" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="submit-query" edge="1" parent="1" source="regulator" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#315D82;strokeWidth=1.7;dashed=0;fontColor=#243B53;labelBackgroundColor=#FFFFFF;verticalLabelPosition=top;verticalAlign=bottom;spacingBottom=7;exitX=1;exitY=0.1892;entryX=0;entryY=0.3111;fontSize=17;fontFamily=Microsoft YaHei;" target="common" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;提交任务／查询&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="480" as="sourcePoint" />
+            <mxPoint x="590" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="response" edge="1" parent="1" source="common" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#315D82;strokeWidth=1.7;dashed=1;fontColor=#243B53;labelBackgroundColor=#FFFFFF;verticalLabelPosition=top;verticalAlign=bottom;spacingBottom=7;exitX=0;exitY=0.7111;entryX=1;entryY=0.6757;fontSize=17;fontFamily=Microsoft YaHei;" target="regulator" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;受理／进度／结果&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="590" y="570" as="sourcePoint" />
+            <mxPoint x="370" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dispatch" edge="1" parent="1" source="common" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#315D82;strokeWidth=1.7;dashed=0;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#243B53;labelBackgroundColor=#FFFFFF;verticalLabelPosition=top;verticalAlign=bottom;spacingBottom=7;exitX=1;exitY=0.2222;entryX=0.5;entryY=0;" target="verification-flow" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="975" y="460" />
+              <mxPoint x="975" y="365" />
+              <mxPoint x="1180" y="365" />
+            </Array>
+            <mxPoint x="940" y="460" as="sourcePoint" />
+            <mxPoint x="1180" y="385" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dispatch-label" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;strokeColor=none;rounded=0;spacing=0;verticalAlign=middle;align=center;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;Worker经HTTP启动&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="32" width="180" x="1000" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-return" edge="1" parent="1" source="verification-flow" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#315D82;strokeWidth=1.7;dashed=1;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#243B53;labelBackgroundColor=#FFFFFF;verticalLabelPosition=top;verticalAlign=bottom;spacingBottom=7;exitX=0;exitY=0.4828;entryX=0.7857;entryY=1;" target="common" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="618.19" />
+              <mxPoint x="980" y="677" />
+              <mxPoint x="865" y="677" />
+            </Array>
+            <mxPoint x="1010" y="595" as="sourcePoint" />
+            <mxPoint x="865" y="635" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-return-label" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;strokeColor=none;rounded=0;spacing=0;verticalAlign=middle;align=center;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;基本状态、证据与08结果&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="205" x="800" y="693" as="geometry" />
+        </mxCell>
+        <mxCell id="persist" edge="1" parent="1" source="common" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#315D82;strokeWidth=1.7;dashed=0;fontColor=#243B53;labelBackgroundColor=#FFFFFF;verticalLabelPosition=top;verticalAlign=bottom;spacingBottom=7;startArrow=block;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=17;fontFamily=Microsoft YaHei;" target="database" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;统一读写&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="765" y="635" as="sourcePoint" />
+            <mxPoint x="765" y="735" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="model-request" edge="1" parent="1" source="model-adapter" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#315D82;strokeWidth=1.7;dashed=0;fontColor=#243B53;labelBackgroundColor=#FFFFFF;verticalLabelPosition=top;verticalAlign=bottom;spacingBottom=7;exitX=1;exitY=0.28;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fontSize=17;fontFamily=Microsoft YaHei;" target="model-service" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;提交／查询识别任务&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0036" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1330" y="700" as="sourcePoint" />
+            <mxPoint x="1450" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="model-response" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#315D82;strokeWidth=1.7;dashed=1;fontColor=#243B53;labelBackgroundColor=#FFFFFF;verticalLabelPosition=top;verticalAlign=bottom;spacingBottom=7;entryX=0.993;entryY=0.679;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;状态／结果／证据&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" x="-0.0006" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1508" y="786" as="sourcePoint" />
+            <mxPoint x="1330.0000000000005" y="786.0035426451614" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-internal-order" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;strokeColor=none;rounded=0;spacing=0;verticalAlign=middle;align=center;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;按01—08顺序与分支执行&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="300" x="1030" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="architecture-note" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;图例：蓝色实线表示请求、调度或数据库读写；蓝色虚线表示状态与结果返回；绿色实线表示DICOM数据传输。&lt;/div&gt;&lt;div&gt;影像路径：06提交影像地址或清单引用、目标范围及识别配置；小模型服务按地址直接从影像云下载DICOM，原片长期保留在影像云。&lt;/div&gt;&lt;div&gt;职责分工：06管理识别任务、查询状态并关联结果，经公共模块保存；小模型服务方按约定完成元数据筛选、解码、预处理与识别，返回实际处理、排除及失败清单和证据。&lt;/div&gt;&lt;div&gt;核验边界：07将识别结果与结算明细进行种类、数量及费用规则比对；08保存结果供监管查询。01—08不包含监管系统的人工复核与业务处置。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="161" width="1700" x="40" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-heading" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontStyle=1;verticalAlign=middle;spacing=14;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;② 双方职责&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1700" x="40" y="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r0-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;组成部分&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="330" x="40" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r0-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;主要职责&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1370" x="370" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r1-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;监管系统前端&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="330" x="40" y="1352" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r1-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;选择核验对象，查看进度、结果和证据，提供人工复核入口。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="1370" x="370" y="1352" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r2-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;监管系统后端&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="330" x="40" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r2-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;生成监管任务编号，提交任务、查询结果，将结果关联到原业务记录。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="1370" x="370" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r3-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体后台公共模块&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="330" x="40" y="1468" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r3-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;本期拟建API受理与查询、任务关联和基本去重；单Worker领取运行并HTTP启动Langflow；统一保存状态与结果。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="1370" x="370" y="1468" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r4-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体核验流程&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="330" x="40" y="1526" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r4-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;Langflow按依赖及分支执行01—08；保存基本状态与08结果，本期不承诺节点自动恢复。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="1370" x="370" y="1526" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r5-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;小模型服务&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="330" x="40" y="1584" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-r5-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;识别耗材种类和数量，返回状态、结果及证据；由智能体统一关联和保存。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="1370" x="370" y="1584" as="geometry" />
+        </mxCell>
+        <mxCell id="reuse-note" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div&gt;本期API与Worker可同项目、同机分进程实现，采用Langflow执行流程；已有能力须核实后复用，不预设后台已建成。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="61" width="1700" x="40" y="1662" as="geometry" />
+        </mxCell>
+        <mxCell id="api-heading" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontStyle=1;verticalAlign=middle;spacing=14;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;③ 对外接口能力｜路径与字段由双方约定&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1700" x="40" y="1753" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r0-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;接口能力&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="260" x="40" y="1823" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r0-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;监管系统传入&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="660" x="300" y="1823" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r0-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体返回&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="780" x="960" y="1823" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r1-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;提交核验任务&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="40" y="1875" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r1-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;来源系统、监管任务编号、结算明细标识或有界批次范围、必要的核验配置。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="660" x="300" y="1875" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r1-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体任务编号、受理状态。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="780" x="960" y="1875" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r2-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;查询任务状态&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="40" y="1969" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r2-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体任务编号，或来源系统＋监管任务编号；必要时指定run_id。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="660" x="300" y="1969" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r2-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;等待、运行、完成、部分失败、失败或待确认，以及基本阶段、原因和结果版本。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="780" x="960" y="1969" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r3-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;获取核验结果&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="40" y="2063" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r3-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体任务编号；必要时指定run_id及结果版本。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="660" x="300" y="2063" as="geometry" />
+        </mxCell>
+        <mxCell id="api-r3-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;逐明细的种类、数量、费用比较结果；证据引用、未比较原因及结果版本。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="780" x="960" y="2063" as="geometry" />
+        </mxCell>
+        <mxCell id="security-note" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div&gt;两个后台配置服务鉴权及任务访问权限；监管系统使用业务任务编号，无须处理内部流程运行、节点或模型任务编号。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="62" width="1700" x="40" y="2177" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-heading" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontStyle=1;verticalAlign=middle;spacing=14;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;④ 核验范围与追溯关联&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1700" x="40" y="2269" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-r0-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;管理对象&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="340" x="40" y="2339" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-r0-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;约定&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1360" x="380" y="2339" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-r1-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;任务范围&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="84" width="340" x="40" y="2391" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-r1-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;明确本次核验的结算明细；按标识查询对应数据并保存快照，再执行后续核验。生产用约定接口，Demo可用只读SQL，也可从已导入数据按标识读取。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="84" width="1360" x="380" y="2391" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-r2-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;持续增量（后期）&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="340" x="40" y="2475" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-r2-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;本期按固定任务范围读取。后期增量游标仅表示接入进度，不代替核验范围；游标恢复与自动接入留待后期。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="1360" x="380" y="2475" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-r3-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;编号与证据关联&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="340" x="40" y="2551" as="geometry" />
+        </mxCell>
+        <mxCell id="scope-r3-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;监管任务G001 ↔ 智能体任务T001 → 实际结算明细／快照 → 运行／节点 → 检查、实际输入影像、模型请求及结果 → 比较结果与版本。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="1360" x="380" y="2551" as="geometry" />
+        </mxCell>
+        <mxCell id="detail-note" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;strokeColor=none;rounded=0;spacing=0;verticalAlign=middle;align=left;fontStyle=0;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;同一次就诊可含多条耗材费用；MDTRT_ID不能替代实际明细清单，核验结果必须对应到具体结算明细。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="1700" x="40" y="2637" as="geometry" />
+        </mxCell>
+        <mxCell id="image-cloud-download" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F1F4F7;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fillColor=#E8F3ED;strokeColor=#79A68A;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;现有影像云&lt;/div&gt;&lt;div&gt;保存原始DICOM&lt;/div&gt;&lt;div&gt;提供影像下载&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="123" width="202" x="1512" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud-model-dicom" edge="1" parent="1" source="image-cloud-download" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#2F855A;strokeWidth=2;fontColor=#2F855A;labelBackgroundColor=#FFFFFF;exitX=0.362;exitY=1.011;entryX=0.25;entryY=0;exitPerimeter=0;entryPerimeter=0;exitDx=0;exitDy=0;fontSize=17;fontFamily=Microsoft YaHei;" target="model-service" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;DICOM数据&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="regulator-sequence" name="任务时序异常处理与联调">
+    <mxGraphModel dx="1871" dy="990" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1780" pageHeight="2770" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sequence-title" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F0F5FA;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:22px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;任务时序、异常处理与本期联调&lt;/div&gt;&lt;div&gt;本期：API保存任务、Worker领取、HTTP启动智能体，01—08结果落库后监管查询。&lt;/div&gt;&lt;div&gt;失败或状态未知人工核实，确认旧执行结束后新run_id从01重跑；节点续跑等后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="112" width="1700" x="40" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="sequence-heading" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontStyle=1;verticalAlign=middle;spacing=14;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;① 核验任务处理时序图&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1700" x="40" y="167" as="geometry" />
+        </mxCell>
+        <mxCell id="sequence-note" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div&gt;本期查询只读已保存结果；失败或状态未知先核实，确认旧执行结束后新run_id从01整项重跑。检查点、自动续跑与跨运行复用后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="1700" x="40" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-heading" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontStyle=1;verticalAlign=middle;spacing=14;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;② 重复提交与异常处理&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1700" x="40" y="1375" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r0-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;场景&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="450" x="40" y="1445" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r0-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;处理方式&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1250" x="490" y="1445" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r1-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;同一任务重复提交，内容相同&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="450" x="40" y="1497" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r1-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;按“来源系统＋监管任务编号”返回已有任务；通过数据库唯一约束防止并发重复建单。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="1250" x="490" y="1497" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r2-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;同一任务编号，核验内容不同&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="450" x="40" y="1565" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r2-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;返回冲突，由调用方明确创建新任务，不覆盖原任务内容。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="1250" x="490" y="1565" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r3-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;任务已受理，提交响应丢失&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="450" x="40" y="1633" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r3-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;通过监管任务编号查询，或使用原编号再次提交，找回已受理任务。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="1250" x="490" y="1633" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r4-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;监管系统暂时不可用&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="450" x="40" y="1701" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r4-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体继续执行并保存结果；监管系统恢复后继续查询。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="1250" x="490" y="1701" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r5-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;查询结果时网络失败&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="450" x="40" y="1769" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r5-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;重新获取已保存的结果，不重新运行模型。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="1250" x="490" y="1769" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r6-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;明确要求重新核验&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="450" x="40" y="1837" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r6-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;人工确认旧执行结束后，新建run_id从01整项重跑并保留旧结果；本期不自动复用旧阶段，也不自动续跑。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="1250" x="490" y="1837" as="geometry" />
+        </mxCell>
+        <mxCell id="idempotency-note" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div&gt;本期拟建最小API、单Worker与结果保存能力；已有实现核实后复用。任务基本去重保留，模型未知状态先核实；自动重提和恢复后期建设。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="1700" x="40" y="2007" as="geometry" />
+        </mxCell>
+        <mxCell id="result-heading" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontStyle=1;verticalAlign=middle;spacing=14;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;③ 执行状态与比较结论分别展示&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1700" x="40" y="2103" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r0-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;执行状态&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="300" x="40" y="2173" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r0-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;比较结论&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="300" x="340" y="2173" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r0-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;展示示例&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1100" x="640" y="2173" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r1-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;已完成&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="40" y="2225" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r1-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;一致&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="340" y="2225" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r1-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;在约定核验范围内，相关比较项一致；关联具体明细和证据。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="1100" x="640" y="2225" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r2-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;已完成&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="40" y="2285" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r2-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;存在差异&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="340" y="2285" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r2-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;结算数量为1，识别数量为2；展示具体差异及对应影像证据。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="1100" x="640" y="2285" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r3-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;已完成&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="40" y="2345" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r3-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;无法比较&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="340" y="2345" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r3-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;输入影像不足以支持约定范围的计数；保存未比较原因。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="1100" x="640" y="2345" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r4-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;部分失败或失败&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="300" x="40" y="2405" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r4-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;按明细保留已有结论&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="300" x="340" y="2405" as="geometry" />
+        </mxCell>
+        <mxCell id="result-r4-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F6F9FC;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;展示受影响明细及技术失败原因；失败不补0，不显示为核验通过。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="1100" x="640" y="2405" as="geometry" />
+        </mxCell>
+        <mxCell id="result-note" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;strokeColor=none;rounded=0;spacing=0;verticalAlign=middle;align=left;fontStyle=0;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div&gt;接口调用成功、任务执行完成、比较一致分别表达；识别数量更多不直接认定为违规，人工复核在监管系统完成。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="1700" x="40" y="2493" as="geometry" />
+        </mxCell>
+        <mxCell id="effort-heading" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;fontStyle=1;verticalAlign=middle;spacing=14;fontSize=26;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:26px;line-height:1.25;&quot;&gt;&lt;div&gt;④ 监管系统对接与联调&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="1700" x="40" y="2565" as="geometry" />
+        </mxCell>
+        <mxCell id="effort-r0-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;事项&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="280" x="40" y="2635" as="geometry" />
+        </mxCell>
+        <mxCell id="effort-r0-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;待完成内容&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="740" x="320" y="2635" as="geometry" />
+        </mxCell>
+        <mxCell id="effort-r0-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;所需岗位／协同支持&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="410" x="1060" y="2635" as="geometry" />
+        </mxCell>
+        <mxCell id="effort-r0-c3" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=1;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;预估工作量&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="270" x="1470" y="2635" as="geometry" />
+        </mxCell>
+        <mxCell id="effort-r1-c0" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;监管系统对接与联调&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="98" width="280" x="40" y="2687" as="geometry" />
+        </mxCell>
+        <mxCell id="effort-r1-c1" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;本期验证监管提交→API落库→Worker调用智能体→01—08→结果查询、证据展示，以及失败留痕和人工整项重跑。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="98" width="740" x="320" y="2687" as="geometry" />
+        </mxCell>
+        <mxCell id="effort-r1-c2" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体后端、监管系统团队；页面调整需监管系统前端支持。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="98" width="410" x="1060" y="2687" as="geometry" />
+        </mxCell>
+        <mxCell id="effort-r1-c3" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;rounded=0;spacing=14;verticalAlign=middle;fontStyle=0;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;原估算5—10人天，按接口与展示范围复核。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="98" width="270" x="1470" y="2687" as="geometry" />
+        </mxCell>
+        <mxCell id="effort-note" parent="1" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#A6BED3;strokeWidth=1.2;fontColor=#243B53;align=left;verticalAlign=top;spacing=18;strokeColor=none;rounded=0;spacing=0;verticalAlign=middle;align=left;fontStyle=0;fontSize=20;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div&gt;原工作量按本期范围复核；API／Worker与节点开发避免重复计入。自动恢复、跨运行复用和峰值压测后期单独估算。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="32" width="1700" x="40" y="2805" as="geometry" />
+        </mxCell>
+        <mxCell id="participant-mvp-0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;监管系统后端&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="270" x="55" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline-mvp-0" edge="1" parent="1" style="html=1;fontFamily=Microsoft YaHei;fontSize=16;strokeColor=#37658b;endArrow=none;endFill=1;labelBackgroundColor=#ffffff;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190" y="315" as="sourcePoint" />
+            <mxPoint x="190" y="1185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="participant-mvp-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;核验API／公共模块&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="270" x="375" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline-mvp-1" edge="1" parent="1" style="html=1;fontFamily=Microsoft YaHei;fontSize=16;strokeColor=#37658b;endArrow=none;endFill=1;labelBackgroundColor=#ffffff;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="315" as="sourcePoint" />
+            <mxPoint x="510" y="1185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="participant-mvp-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;PostgreSQL&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="270" x="695" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline-mvp-2" edge="1" parent="1" style="html=1;fontFamily=Microsoft YaHei;fontSize=16;strokeColor=#37658b;endArrow=none;endFill=1;labelBackgroundColor=#ffffff;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="830" y="315" as="sourcePoint" />
+            <mxPoint x="830" y="1185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="participant-mvp-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;后台Worker&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="270" x="1015" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline-mvp-3" edge="1" parent="1" style="html=1;fontFamily=Microsoft YaHei;fontSize=16;strokeColor=#37658b;endArrow=none;endFill=1;labelBackgroundColor=#ffffff;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1150" y="315" as="sourcePoint" />
+            <mxPoint x="1150" y="1185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="participant-mvp-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;智能体 01—08&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="270" x="1375" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline-mvp-4" edge="1" parent="1" style="html=1;fontFamily=Microsoft YaHei;fontSize=16;strokeColor=#37658b;endArrow=none;endFill=1;labelBackgroundColor=#ffffff;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1510" y="315" as="sourcePoint" />
+            <mxPoint x="1510" y="1185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-0" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;提交监管编号与范围&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190" y="370" as="sourcePoint" />
+            <mxPoint x="510" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-1" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;保存任务、run_id及待执行记录；提交&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="425" as="sourcePoint" />
+            <mxPoint x="830" y="425" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-2" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;dashed=1;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;返回task_id及受理状态&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="480" as="sourcePoint" />
+            <mxPoint x="190" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-3" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;领取未启动run_id，更新状态并提交&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1150" y="550" as="sourcePoint" />
+            <mxPoint x="830" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-4" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;dashed=1;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;返回任务及固定范围&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="830" y="600" as="sourcePoint" />
+            <mxPoint x="1150" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-5" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;内部HTTP启动指定flow_id&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1150" y="665" as="sourcePoint" />
+            <mxPoint x="1510" y="665" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-6" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:20px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;HTTP保存基本阶段、错误及08结果&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1510" y="790" as="sourcePoint" />
+            <mxPoint x="510" y="790" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-7" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;持久化必要结果及证据后标记完成&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="850" as="sourcePoint" />
+            <mxPoint x="830" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-8" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;dashed=1;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;返回流程执行情况&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1510" y="910" as="sourcePoint" />
+            <mxPoint x="1150" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-9" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;查询状态／已保存结果&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190" y="990" as="sourcePoint" />
+            <mxPoint x="510" y="990" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-10" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;读取任务状态与结果&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="1045" as="sourcePoint" />
+            <mxPoint x="830" y="1045" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-11" edge="1" parent="1" style="html=1;strokeColor=#37658b;endArrow=block;endFill=1;labelBackgroundColor=#ffffff;dashed=1;fontSize=17;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:17px;line-height:1.25;&quot;&gt;&lt;div&gt;返回状态、结果与证据&lt;/div&gt;&lt;/div&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="1120" as="sourcePoint" />
+            <mxPoint x="190" y="1120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-mvp-execute" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#6c8ebf;fillColor=#dae8fc;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;按节点依赖与分支推进&lt;/div&gt;&lt;div&gt;本期无节点自动续跑&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="240" x="1390" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-mvp-note" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;strokeColor=#6c8ebf;fillColor=#dae8fc;fillColor=#f5f5f5;strokeColor=#b3b3b3;fontSize=18;fontFamily=Microsoft YaHei;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-weight:bold;margin-bottom:6px;&quot;&gt;任务持久化后，Worker独立领取；监管查询可与后台执行并行。&lt;/div&gt;&lt;div&gt;HTTP超时不直接认定远端失败；状态未知先人工核实。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="64" width="1620" x="80" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r7-c0" parent="1" style="whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#fff2cc;strokeColor=#c8c8c8;fontFamily=Microsoft YaHei;fontSize=18;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;执行中断或调用超时&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="82" width="450" x="40" y="1905" as="geometry" />
+        </mxCell>
+        <mxCell id="reliability-r7-c1" parent="1" style="whiteSpace=wrap;html=1;align=left;spacing=12;fillColor=#fff2cc;strokeColor=#c8c8c8;fontFamily=Microsoft YaHei;fontSize=18;" value="&lt;div style=&quot;font-size:18px;line-height:1.25;&quot;&gt;&lt;div&gt;可捕获错误记失败或待确认；进程突退由人员核实最后状态。确认旧执行结束后新run_id从01重跑，不自动重提。&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="82" width="1250" x="490" y="1905" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
