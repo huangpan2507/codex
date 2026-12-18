@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""备份和恢复报告中的常用 WSL 技能。只依赖 Python 标准库。"""
+"""备份和恢复 WSL 常用技能或盘点中的全部用户技能。只依赖 Python 标准库。"""
 import argparse
 import fcntl
 import hashlib
@@ -27,12 +27,23 @@ SKILLS = {
         software-development/plan software-development/systematic-debugging""".split(),
 }
 KEYS = [f"{group}/{name}" for group, names in SKILLS.items() for name in names]
-DEFAULT_ARCHIVE = Path(__file__).resolve().with_name("common-skills.tar.gz")
+FULL_SKILLS = {
+    "codex": SKILLS["codex"] + """before-you-build bmad bmad-deep-recon bmod-core-tools
+        canvas-design design-system find-skills git-guardrails-claude-code grill-me handoff
+        humanizer hyperspec implement json-canvas obsidian-vault postgresql-table-design
+        saga-orchestration setup-pre-commit spike temporal-python-testing to-issues to-tickets
+        triage ui-styling ui-ux-pro-max workflow-orchestration-patterns write-a-skill""".split(),
+    "agents": SKILLS["agents"] + ["archify", "code-review", "implement-spec", "wechat-article-extractor"],
+}
+FULL_KEYS = sorted(f"{group}/{name}" for group, names in FULL_SKILLS.items() for name in names)
+SUPPORTED_KEYS = set(KEYS) | set(FULL_KEYS)
 # These are references established in the report. The digest identifies the actual backup.
 REPORT_REFS = {
     **{f"codex/{name}": "mattpocock/skills@49dd158d1076134a641b33efb035946536778336"
        for name in ("grill-with-docs", "grilling", "domain-modeling")},
     "agents/ppt-master": "hugohe3/ppt-master@v6.11.0",
+    "agents/code-review": "mattpocock/skills@abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+    "agents/implement-spec": "vinvcn/mattpocock-skills-zh-CN@d97aa0788b120c9363ebddfd47b87618d9314c3e",
     "codex/Enterprise-Ontology-Modeling-Methods":
         "huangpan2507/Enterprise-Ontology-Modeling-Methods@6b438946f28febe865002ad689d5beb2a17fcb0c",
     **{f"langflow/{name}": "langflow-ai/langflow@21381e5b2964fb4c714dc91fcd5187d4cfc2a67f"
@@ -88,10 +99,9 @@ def digest(folder):
     return result.hexdigest()
 
 
-def backup(archive, roots, only=None):
+def backup(archive, roots, keys):
     if archive.exists() or archive.is_symlink():
         raise FileExistsError(f"备份文件已存在，请指定新文件名：{archive}")
-    keys = [only] if only else KEYS
     if not roots["langflow"] and any(key.startswith("langflow/") for key in keys):
         raise ValueError("备份需要 Langflow 检出目录，请加 --langflow 路径")
     # A single flattened copy of each entry point preserves top-level linked skills.
@@ -135,15 +145,17 @@ def regular_member(member, target):
                           mode=0o700 if member.isdir() else 0o600 | (member.mode & 0o155))
 
 
-def restore(archive, roots, only=None):
+def restore(archive, roots, only=None, full=False):
     with tempfile.TemporaryDirectory() as work:
         stage = Path(work)
         with tarfile.open(archive, "r:gz") as tar:
             tar.extractall(stage, filter=regular_member)
         manifest = json.loads((stage / "manifest.json").read_text())
         entries = manifest["skills"]
-        if manifest["format"] != 1 or not entries or set(entries) - set(KEYS):
+        if manifest["format"] != 1 or not entries or set(entries) - SUPPORTED_KEYS:
             raise ValueError("备份清单格式或技能名无法识别")
+        if full and set(entries) != set(FULL_KEYS):
+            raise ValueError("全量包清单与盘点的用户技能入口不一致")
         if only and only not in entries:
             raise ValueError(f"备份包中没有选定技能：{only}")
         for key, entry in entries.items():
@@ -186,22 +198,27 @@ def restore(archive, roots, only=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["backup", "restore"])
-    parser.add_argument("archive", nargs="?", type=Path, default=DEFAULT_ARCHIVE,
-                        help="备份包，默认使用脚本旁的 common-skills.tar.gz")
+    parser.add_argument("archive", nargs="?", type=Path,
+                        help="备份包路径，省略时按所选范围使用脚本旁的包")
     parser.add_argument("--langflow", type=Path, metavar="项目根目录",
                         help="Langflow 检出目录，省略时尝试识别当前仓库")
-    parser.add_argument("--only", choices=KEYS, metavar="宿主/技能",
-                        help="只备份或恢复指定入口，例如 codex/fix-retrospective")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--full", action="store_true",
+                       help="选择 54 个用户技能的全量包 full-skills.tar.gz")
+    scope.add_argument("--only", choices=sorted(SUPPORTED_KEYS), metavar="宿主/技能",
+                       help="只备份或恢复指定入口，例如 codex/fix-retrospective")
     args = parser.parse_args()
     if not hasattr(tarfile, "data_filter"):
         parser.exit(2, "请使用含 tarfile.data_filter 的 Python（例如 Python 3.12）。\n")
     try:
         roots = locations(args.langflow)
-        archive = args.archive.expanduser().absolute()
+        default_name = "full-skills.tar.gz" if args.full else "common-skills.tar.gz"
+        archive = (args.archive or Path(__file__).resolve().with_name(default_name)).expanduser().absolute()
         if args.action == "backup":
-            backup(archive, roots, args.only)
+            keys = FULL_KEYS if args.full else KEYS
+            backup(archive, roots, [args.only] if args.only else keys)
             return 0
-        return restore(archive, roots, args.only)
+        return restore(archive, roots, args.only, args.full)
     except (OSError, ValueError, KeyError, TypeError, EOFError, tarfile.TarError) as exc:
         parser.exit(1, f"失败：{exc}\n")
 
