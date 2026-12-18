@@ -1,13 +1,30 @@
-# 在 WSL 恢复技能：常用包与用户全量包
+# WSL 技能目录与迁移指南
 
-| 你想在新电脑上恢复什么 | 使用哪个包 | 包内范围 |
-| --- | --- | --- |
-| 平时跨 Codex、Agents、Langflow、Hermes 使用的技能 | [常用包](./common-skills.tar.gz) | **39 个入口**：Codex 用户 18、Agents 共享 6、Langflow 项目 6、Hermes 9 |
-| 本次盘点的全部 Codex 用户技能和 Agents 共享技能 | [用户全量包](./full-skills.tar.gz) | **54 个不同技能名，55 个入口**：`~/.codex/skills` 下 45 个，`~/.agents/skills` 下 10 个，两个目录各有一份 `archify` |
+查某个技能的用途、来源或常用副本，从对应宿主的明细进入。要在新电脑恢复技能，先按下表选择备份包。
 
-两个包共有 24 个相同路径的入口。全量包另有 31 个用户或共享入口；常用包另有 15 个 Langflow 或 Hermes 入口。想同时恢复两个用户目录和常用的 Langflow、Hermes 技能，可以依次恢复两包。全量范围排除了 Codex 的 `.system`、插件缓存、项目目录和 Hermes。
+## 查找技能
 
-按宿主查看每项技能的本机名、上游原名、GitHub 来源、版本和两包收录情况。[Codex 用户与 Agents 共享技能明细](./SKILLS.md) · [Hermes 全部技能、原生次数与本地文件](./HERMES-SKILLS.md)
+| 使用位置 | 明细里可以查什么 |
+| --- | --- |
+| [Codex 用户与 Agents 共享技能](./SKILLS.md) | 分两个目录列出 45 和 10 个入口，共 54 个不同技能名。可查看分类、使用场景、本机名与上游原名、仓库、版本、读取路径和两包收录情况。 |
+| [Hermes 技能](./HERMES-SKILLS.md) | 按场景列出 106 个入口，其中 72 项在 Hermes 随附清单中。可查看安装子目录、上游或本地来源、版本、原生使用次数和两包收录情况。 |
+| [Codex 本地快照](./local-skills/codex/) · [Hermes 本地快照](./local-skills/hermes/) | 直接浏览尚未核实公开上游的技能文件。Codex 收录 1 项，Hermes 收录 17 项。同名的 `fix-retrospective` 在两个宿主下各存一份。 |
+
+**怎么看重名标记？** 明细里的 ★ 表示在盘点样本中，Codex 读取该同名技能最多的已确认路径。例如，`archify` 在 Codex 用户目录读过 **4 轮 ★**，在 Agents 共享目录读过 **2 轮**。Hermes 的“已用”依据宿主自己的使用计数，两种数字分开看。
+
+## 选择备份包
+
+| 恢复范围 | 常用包 | 用户全量包 |
+| --- | ---: | ---: |
+| Codex 用户目录 | 18 | 45 |
+| Agents 共享目录 | 6 | 10 |
+| Langflow 项目目录 | 6 | 0 |
+| Hermes 技能目录 | 9 | 0 |
+| **可恢复入口数** | **[39 个入口](./common-skills.tar.gz)** | **[55 个入口](./full-skills.tar.gz)** |
+
+要迁移盘点中的全部 Codex 用户和 Agents 共享技能，选**用户全量包**。要迁移平时跨四个目录使用的技能，选**常用包**。也可以依次恢复两个包，脚本会识别 24 个共有入口。Codex 系统技能和插件由各自的安装机制提供。
+
+Hermes 明细覆盖 106 个入口，常用包可直接恢复其中 9 个。其余技能可按明细中的安装子目录，从对应的本地快照复制或从上游获取。17 份本地快照与常用包有重叠。
 
 ## 新电脑一键恢复
 
@@ -63,7 +80,9 @@ python3 wsl_skills.py restore --langflow "$HOME/github_repo/langflow"
 tar -xOzf full-skills.tar.gz manifest.json
 ```
 
-## 只恢复 fix-retrospective
+## 单独恢复本地技能
+
+### Codex 的 fix-retrospective
 
 在已克隆的仓库中运行：
 
@@ -75,6 +94,24 @@ python3 wsl_skills.py restore --only codex/fix-retrospective
 要从全量包取这一项，可运行 `python3 wsl_skills.py restore full-skills.tar.gz --only codex/fix-retrospective`。
 
 技能会恢复为独立目录，旧电脑上的 `yingxiang` 项目链接无需重建。打开 `~/.codex/skills/fix-retrospective/SKILL.md` 即可查看；如果设置了 `CODEX_HOME`，目录位于 `$CODEX_HOME/skills` 下。
+
+### Hermes 的 fix-retrospective
+
+从仓库根目录进入迁移目录后，执行以下命令恢复 Hermes 副本。目标已存在时，命令会显示路径并保留原目录。
+
+```bash
+cd ~/codex-backup/工作方法论/skill-migration && (
+  dst="${HERMES_HOME:-$HOME/.hermes}/skills/fix-retrospective"
+  if [ -e "$dst" ] || [ -L "$dst" ]; then
+    printf '已存在，保留原目录：%s\n' "$dst"
+  else
+    mkdir -p -- "$(dirname "$dst")" &&
+      cp -aT -- local-skills/hermes/fix-retrospective "$dst"
+  fi
+)
+```
+
+恢复其他 Hermes 本地技能时，保留表中列出的安装子目录，例如 `software-development/verification-workflows/`。[查看 Hermes 安装路径及单项恢复示例](./HERMES-SKILLS.md)
 
 ## 以后更新 GitHub 上的备份
 
