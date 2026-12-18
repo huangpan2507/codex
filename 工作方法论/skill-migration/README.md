@@ -7,6 +7,8 @@
 
 两个包共有 24 个相同路径的入口。全量包另有 31 个用户或共享入口；常用包另有 15 个 Langflow 或 Hermes 入口。想同时恢复两个用户目录和常用的 Langflow、Hermes 技能，可以依次恢复两包。全量范围排除了 Codex 的 `.system`、插件缓存、项目目录和 Hermes。
 
+按宿主查看每项技能的本机名、上游原名、GitHub 来源、版本和两包收录情况。[用户技能明细](./SKILLS.md)
+
 ## 新电脑一键恢复
 
 在新电脑的 **WSL 终端**准备好 Git 和 Python 3.12（或支持 `tarfile.data_filter` 的 Python 3）。首次使用时按目标**选一段**执行。
