@@ -9,7 +9,7 @@
 | [Codex 用户与 Agents 共享技能](./SKILLS.md) | 分两个目录列出 45 和 10 个入口，共 54 个不同技能名。可查看分类、使用场景、本机名与上游原名、仓库、版本、读取路径和两包收录情况。 |
 | [Hermes 技能](./HERMES-SKILLS.md) | 按场景列出 106 个入口，其中 72 项在 Hermes 随附清单中。可查看安装子目录、上游或本地来源、版本、原生使用次数和两包收录情况。 |
 | [Codex 本地快照](./local-skills/codex/) · [Hermes 本地快照](./local-skills/hermes/) | 直接浏览尚未核实公开上游的技能文件。Codex 收录 1 项，Hermes 收录 17 项。同名的 `fix-retrospective` 在两个宿主下各存一份。 |
-| [Windows 单独备份](./Windows/) | 两项微信公众号技能和 Codex 版 Git 防护，共 3 项。按下方“从 Windows 备份恢复到 WSL”操作。 |
+| [Windows 单独备份](./Windows/) | 两项微信公众号技能、Codex 版 Git 防护和文档转换技能 `book-to-skill`，共 4 项。按下方“从 Windows 备份恢复到 WSL”操作。 |
 
 **怎么看重名标记？** 明细里的 ★ 表示在盘点样本中，Codex 读取该同名技能最多的已确认路径。例如，`archify` 在 Codex 用户目录读过 **4 轮 ★**，在 Agents 共享目录读过 **2 轮**。Hermes 的“已用”依据宿主自己的使用计数，两种数字分开看。
 
@@ -83,7 +83,7 @@ tar -xOzf full-skills.tar.gz manifest.json
 
 ## 从 Windows 备份恢复到 WSL
 
-这三项单独保存在 `Windows/`，独立于常用包和用户全量包。准备好仓库后，在 WSL 中执行：
+这四项单独保存在 `Windows/`，独立于常用包和用户全量包。准备好仓库后，在 WSL 中执行：
 
 ```bash
 cd ~/codex-backup/工作方法论/skill-migration &&
@@ -96,8 +96,11 @@ cd ~/codex-backup/工作方法论/skill-migration &&
 | [搜公众号文章](./Windows/wechat-article-search/) | `.codex/skills/wechat-article-search` | `wechat-article-search/` |
 | [提取并综合多篇文章](./Windows/wechat-article-research/) | `.codex/skills/wechat-article-research` | `wechat-article-research/` |
 | [Codex 版 Git 防护](./Windows/git-guardrails-Codex/) | `.agents/skills/git-guardrails-claude-code` | **`git-guardrails-Codex/`** |
+| [将书籍或文档转为技能](./Windows/book-to-skill/) | `.agents/skills/book-to-skill` | `book-to-skill/` |
 
-**两份 Git 防护如何共存。** Windows 原目录沿用了 Claude Code 的名字，文件内声明的技能名却是 `git-guardrails-Codex`。恢复脚本按声明名新建目录，只处理上表的三个目标。已有目录或符号链接会跳过，原有 `git-guardrails-claude-code/` 可继续使用。
+**book-to-skill 的版本和宿主。** Windows 与 WSL 的 Claude 副本都声明版本 `1.3.0`，两个检出的基础提交均为 `b74286d`。本目录备份 Windows 工作区的实际文件，保留本地修改和 MIT 许可证。恢复脚本将其装到 Codex 用户目录，已有的 `~/.claude/skills/book-to-skill/` 可同时使用。提取脚本要求 Python 3.9 或更高版本，PDF、EPUB 等格式另有可选依赖。[上游基础提交](https://github.com/virgiliojr94/book-to-skill/tree/b74286d1277ff1ae048e7b7392985bf54aa2987a) · [备份中的使用说明](./Windows/book-to-skill/README.md)
+
+**两份 Git 防护如何共存。** Windows 原目录沿用了 Claude Code 的名字，文件内声明的技能名却是 `git-guardrails-Codex`。恢复脚本按声明名新建目录，只处理上表的四个目标。已有目录或符号链接会跳过，原有 `git-guardrails-claude-code/` 可继续使用。
 
 **恢复文件与启用钩子是两个步骤。** 脚本仅把 Git 防护脚本转成 WSL 的 LF 换行并赋予执行权限。它不会注册钩子或修改 Codex、Claude Code 的配置。原件中的设置示例含 `.Codex/settings.json` 和 `$CLAUDE_PROJECT_DIR`，不能据此确认当前 Codex 已启用防护。安装了 `jq` 后，可以单独检查脚本的拦截行为；示例只传入模拟命令文本：
 

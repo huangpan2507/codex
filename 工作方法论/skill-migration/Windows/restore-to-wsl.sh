@@ -7,7 +7,7 @@ mkdir -p -- "$skills_dir"
 stage=$(mktemp -d -- "$skills_dir/.windows-restore.XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
 
-for name in wechat-article-search wechat-article-research git-guardrails-Codex; do
+for name in wechat-article-search wechat-article-research git-guardrails-Codex book-to-skill; do
   target="$skills_dir/$name"
   if [[ -e "$target" || -L "$target" ]]; then
     printf '已存在，跳过：%s\n' "$target"
